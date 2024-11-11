@@ -1,0 +1,18 @@
+{
+    "efectividades": {
+        "fuego": ["viento"],
+        "agua": ["fuego"],
+        "viento": ["tierra"],
+        "tierra": ["agua"],
+        "oscuridad": ["luz"],
+        "luz": ["oscuridad"]
+    },
+    "resistencias": {
+        "fuego": ["fuego", "tierra"],
+        "agua": ["agua", "viento"],
+        "viento": ["agua"],
+        "tierra": ["fuego"],
+        "oscuridad": ["oscuridad"],
+        "luz": ["luz"]
+    }
+}

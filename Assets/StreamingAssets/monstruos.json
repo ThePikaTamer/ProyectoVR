@@ -1,0 +1,59 @@
+{
+    "monstruos": [
+        {
+            "nombre": "Slime",
+            "puntosSalud": 150,
+            "ataque": 20,
+            "magia": 10,
+            "defensa": 25,
+            "resistencia": 25,
+            "velocidad": 10,
+            "elemento": ["agua"],
+            "ataques": ["placaje", "escupitajo", "aquagolpe"]
+        },
+        {
+            "nombre": "Fuego Fátuo",
+            "puntosSalud": 150,
+            "ataque": 5,
+            "magia": 25,
+            "defensa": 10,
+            "resistencia": 25,
+            "velocidad": 25,
+            "elemento": ["fuego"],
+            "ataques": ["placaje", "llama", "deslumbrar"]
+        },
+        {
+            "nombre": "Kamaitachi",
+            "puntosSalud": 100,
+            "ataque": 25,
+            "magia": 10,
+            "defensa": 15,
+            "resistencia": 15,
+            "velocidad": 35,
+            "elemento": ["viento"],
+            "ataques": ["corte", "viento_cortante", "tornado"]
+        },
+        {
+            "nombre": "Murciélago",
+            "puntosSalud": 100,
+            "ataque": 20,
+            "magia": 25,
+            "defensa": 15,
+            "resistencia": 25,
+            "velocidad": 30,
+            "elemento": ["oscuridad"],
+            "ataques": ["placaje", "orbe_oscuro", "tornado"]
+        },
+        {
+            "nombre": "Wyrm",
+            "puntosSalud": 300,
+            "ataque": 50,
+            "magia": 40,
+            "defensa": 50,
+            "resistencia": 35,
+            "velocidad": 20,
+            "elemento": ["tierra"],
+            "ataques": ["mordisco", "temblor", "llama"]
+        }
+    ]
+}
