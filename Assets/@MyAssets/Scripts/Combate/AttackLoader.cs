@@ -32,7 +32,7 @@ public class AttackLoader : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     void LoadAttacks()
