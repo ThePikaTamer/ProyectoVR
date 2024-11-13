@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class WhackAMoleController : MonoBehaviour
 {
+    public Transform playerVR;
+
     public Transform[] positions; // Puntos posibles de aparición
     public GameObject wyrm; // El objeto del topo
 
@@ -13,6 +15,7 @@ public class WhackAMoleController : MonoBehaviour
     public float timeToMove = 5.0f; // Tiempo de espera entre movimientos (X)
     public float stayVisibleTime = 2.0f; // Tiempo de visibilidad (Y)
     public float animationDuration = 0.5f; // Duración de la animación de subida/bajada
+    public float height = 1.0f; // altura en la que sube
 
     private Coroutine moveCoroutine;
 
@@ -60,10 +63,11 @@ public class WhackAMoleController : MonoBehaviour
         // Elegir una posición aleatoria y mover el wyrm
         int randomIndex = Random.Range(0, positions.Length);
         wyrm.transform.position = positions[randomIndex].position;
+        wyrm.transform.LookAt(new Vector3(playerVR.position.x, wyrm.transform.position.y, playerVR.position.z));
 
         // Guardar la posición actual del wyrm como punto de inicio
         Vector3 originalPos = wyrm.transform.position;
-        Vector3 targetPos = originalPos + Vector3.up * 1.0f; // Ajusta la altura de la subida
+        Vector3 targetPos = originalPos + Vector3.up * height; // Ajusta la altura de la subida
 
         // Animación de subida (aparición)
         yield return StartCoroutine(MoveVertically(wyrm, originalPos, targetPos, animationDuration));
@@ -86,6 +90,20 @@ public class WhackAMoleController : MonoBehaviour
             yield return null;
         }
         obj.transform.position = endPos;
+    }
+
+
+    public void OnDamageReceived()
+    {
+        // Detener el movimiento actual si está en curso
+        if (moveCoroutine != null)
+        {
+            StopCoroutine(moveCoroutine);
+        }
+
+        // Activar la animación de respuesta y reiniciar el ciclo de movimiento
+        StartCoroutine(MoveWyrm());
+        moveCoroutine = StartCoroutine(MoveMolePeriodically());
     }
 
     public void winCondition()
@@ -171,3 +189,5 @@ public class WhackAMoleController : MonoBehaviour
         score++;
     }*/
 }
+
+//sugerencias por chat GPT

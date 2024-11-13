@@ -18,6 +18,13 @@ public class Hammer : MonoBehaviour
         
     }
 
+    private void calculateForce()
+    {
+
+
+
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Wyrm"))
