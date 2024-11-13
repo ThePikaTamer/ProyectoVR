@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Hammer : MonoBehaviour
 {
-    
+    public float force;
     
     // Start is called before the first frame update
     void Start()
@@ -22,8 +22,7 @@ public class Hammer : MonoBehaviour
     {
         if (other.CompareTag("Wyrm"))
         {
-            GameObject mole = other.gameObject;
-            WhackAMoleController.instance.DestroyMole(mole);
+            other.GetComponent<WyrmHealth>().takeDamage(force);
         }
     }
 }
