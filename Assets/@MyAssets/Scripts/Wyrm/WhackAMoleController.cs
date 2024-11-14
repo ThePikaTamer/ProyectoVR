@@ -69,14 +69,22 @@ public class WhackAMoleController : MonoBehaviour
         Vector3 originalPos = wyrm.transform.position;
         Vector3 targetPos = originalPos + Vector3.up * height; // Ajusta la altura de la subida
 
+        wyrm.GetComponent<BoxCollider>().enabled = false;
+
         // Animación de subida (aparición)
         yield return StartCoroutine(MoveVertically(wyrm, originalPos, targetPos, animationDuration));
+
+        wyrm.GetComponent<BoxCollider>().enabled = true;
 
         // Mantener visible por un tiempo Y
         yield return new WaitForSeconds(stayVisibleTime);
 
+        wyrm.GetComponent<BoxCollider>().enabled = false;
+
         // Animación de bajada (desaparición)
         yield return StartCoroutine(MoveVertically(wyrm, targetPos, originalPos, animationDuration));
+
+        wyrm.GetComponent<BoxCollider>().enabled = true;
     }
 
     private IEnumerator MoveVertically(GameObject obj, Vector3 startPos, Vector3 endPos, float duration)
@@ -101,14 +109,36 @@ public class WhackAMoleController : MonoBehaviour
             StopCoroutine(moveCoroutine);
         }
 
-        // Activar la animación de respuesta y reiniciar el ciclo de movimiento
-        StartCoroutine(MoveWyrm());
+        StopAllCoroutines();
+        StartCoroutine(DamageReaction());
         moveCoroutine = StartCoroutine(MoveMolePeriodically());
+    }
+
+    private IEnumerator DamageReaction()
+    {
+        wyrm.GetComponent<BoxCollider>().enabled = false;
+
+        Vector3 shakePos = wyrm.transform.position + Vector3.up * 0.2f;
+        float reactionTime = 0.2f;
+        float elapsedTime = 0;
+        while (elapsedTime < reactionTime)
+        {
+            wyrm.transform.position = Vector3.Lerp(wyrm.transform.position, shakePos, elapsedTime / reactionTime);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        wyrm.transform.position = shakePos;
+
+        yield return StartCoroutine(MoveVertically(wyrm, wyrm.transform.position, wyrm.transform.position - Vector3.up * height, animationDuration));
+
+        wyrm.GetComponent<BoxCollider>().enabled = true;
     }
 
     public void winCondition()
     {
         //script para parar el juego
+        Debug.Log("¡Has ganado!");
+        StopAllCoroutines(); // Detener todos los coroutines para que el wyrm no se mueva más
     }
 
     /*public static WhackAMoleController instance;

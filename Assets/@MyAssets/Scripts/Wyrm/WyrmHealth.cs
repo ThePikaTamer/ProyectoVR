@@ -29,12 +29,12 @@ public class WyrmHealth : MonoBehaviour
         controller.healthBar.value = currentHealth;
         if (currentHealth > 0)
         {
-            controller.moveMole();
+            controller.OnDamageReceived();
         }
 
         if (currentHealth<=0)
         {
-            currentHealth = 0; // Asegurar que no sea negativo
+            currentHealth = 0;
             controller.winCondition();
         }
     }
