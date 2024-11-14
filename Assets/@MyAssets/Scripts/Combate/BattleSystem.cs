@@ -31,7 +31,10 @@ public class BattleSystem : MonoBehaviour
 
         MonsterData md = JsonUtility.FromJson<MonsterData>(json);
         Debug.Log(md.monstruos);
-        
+        foreach (Monster item in md.monstruos)
+        {
+            Debug.Log(item.ataques);
+        }
 
     }
 

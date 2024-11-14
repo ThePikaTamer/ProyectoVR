@@ -14,8 +14,7 @@ public class Monster
     public int resistencia;
     public int velocidad;
     public string elemento; // Elemento del ataque (fuego, agua, etc.)
-    public List<Attack> ataquesIds; // Lista de IDs de ataques
-    [System.NonSerialized] public List<Attack> ataques; // Lista de ataques reales, se asignará después
+    public List<Attack> ataques; // Lista de ataques reales, se asignará después
 }
 
 [System.Serializable]
