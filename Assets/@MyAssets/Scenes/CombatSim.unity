@@ -873,7 +873,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 507530782}
-  - component: {fileID: 507530781}
+  - component: {fileID: 507530784}
+  - component: {fileID: 507530783}
   m_Layer: 0
   m_Name: BattleSystem
   m_TagString: Untagged
@@ -881,25 +882,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &507530781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507530780}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12e8f17a6f5f2d944a98e5be2cd2e596, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerPrefab: {fileID: 815352185215002328, guid: 2446964aa46d561459a521084780c4db, type: 3}
-  enemyPrefab: {fileID: 197277740323956533, guid: 0378bc3724a8bbe41827f890c3625814, type: 3}
-  playerBattleStation: {fileID: 1452357641}
-  enemyBattleStation: {fileID: 942569267}
-  state: 0
-  dialogueText: {fileID: 0}
-  attackButton: {fileID: 0}
 --- !u!4 &507530782
 Transform:
   m_ObjectHideFlags: 0
@@ -915,6 +897,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &507530783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507530780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1525918f5ed86f428c62ae93701b292, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jsonLoader: {fileID: 507530784}
+  playerMonsters: []
+  enemyMonsters: []
+--- !u!114 &507530784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507530780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 418152b2c6be51b43a5e28f1c38d0714, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  monsterList:
+    monstruos: []
+  attackList:
+    ataques: []
 --- !u!1 &658078106
 GameObject:
   m_ObjectHideFlags: 0
