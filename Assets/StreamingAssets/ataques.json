@@ -1,6 +1,5 @@
 {
     "ataques": [
-        //físicos
         {
             "id": "placaje",
             "nombre": "Placaje",
@@ -43,7 +42,6 @@
             "tipo": "físico",
             "elemento": "tierra"
         },
-        //mágicos
         {
             "id": "escupitajo",
             "nombre": "Escupitajo",

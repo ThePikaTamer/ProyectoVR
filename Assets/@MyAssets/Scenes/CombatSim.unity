@@ -719,31 +719,31 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1407143911}
+    m_TransformParent: {fileID: 1390217092}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 1.3888888
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.45
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.0094
+      value: -1.0602777
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c78746fd47cee01478961c1cbadcf2f3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -6790,6 +6790,7 @@ Transform:
   m_LocalScale: {x: 0.1, y: 0.72, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 332607951}
   - {fileID: 658078107}
   m_Father: {fileID: 1407143911}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7074,7 +7075,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 332607951}
   - {fileID: 1390217092}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
