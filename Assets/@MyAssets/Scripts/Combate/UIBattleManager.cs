@@ -1,0 +1,92 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class UIBattleManager : MonoBehaviour
+{
+    // Referencias a los sliders de vida
+    public Slider playerHealthSlider;
+    public Slider enemyHealthSlider;
+
+    // Paneles para selección de ataques y de monstruos
+    public GameObject attackPanel;
+    public GameObject monsterPanel;
+
+    // Botones para ataques (asumiendo que el número de botones es fijo)
+    public List<Button> attackButtons;
+
+    // Botones para la lista de monstruos (por ejemplo, al cambiar de monstruo)
+    public List<Button> monsterButtons;
+
+    // Actualiza los sliders con la vida actual y máxima de cada monstruo
+    public void UpdateHealthSliders(int playerCurrent, int playerMax, int enemyCurrent, int enemyMax)
+    {
+        if (playerHealthSlider != null)
+        {
+            playerHealthSlider.maxValue = playerMax;
+            playerHealthSlider.value = playerCurrent;
+        }
+        if (enemyHealthSlider != null)
+        {
+            enemyHealthSlider.maxValue = enemyMax;
+            enemyHealthSlider.value = enemyCurrent;
+        }
+    }
+
+    // Configura los botones de ataque con los nombres correspondientes
+    // attackIds: lista de identificadores de los ataques del monstruo actual
+    // attackList: objeto que contiene la lista de ataques cargados desde el JSON
+    public void SetupAttackButtons(List<string> attackIds, AttackList attackList)
+    {
+        // Suponemos que hay tantos botones como máximo de ataques que puede tener un monstruo
+        for (int i = 0; i < attackButtons.Count; i++)
+        {
+            if (i < attackIds.Count)
+            {
+                // Buscar el ataque en la lista usando el id
+                Attack atk = attackList.ataques.Find(a => a.id == attackIds[i]);
+                if (atk != null)
+                {
+                    attackButtons[i].GetComponentInChildren<Text>().text = atk.nombre;
+                    attackButtons[i].gameObject.SetActive(true);
+                }
+            }
+            else
+            {
+                // Si no hay ataque para este botón, lo ocultamos
+                attackButtons[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    // Configura los botones para seleccionar monstruos
+    public void SetupMonsterButtons(List<Monster> monsters)
+    {
+        for (int i = 0; i < monsterButtons.Count; i++)
+        {
+            if (i < monsters.Count)
+            {
+                monsterButtons[i].GetComponentInChildren<Text>().text = monsters[i].nombre;
+                monsterButtons[i].gameObject.SetActive(true);
+            }
+            else
+            {
+                monsterButtons[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    // Métodos para mostrar u ocultar los paneles
+    public void ShowAttackPanel(bool show)
+    {
+        if (attackPanel != null)
+            attackPanel.SetActive(show);
+    }
+
+    public void ShowMonsterPanel(bool show)
+    {
+        if (monsterPanel != null)
+            monsterPanel.SetActive(show);
+    }
+}
