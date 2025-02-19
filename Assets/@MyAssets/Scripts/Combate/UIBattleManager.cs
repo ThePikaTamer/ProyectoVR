@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class UIBattleManager : MonoBehaviour
 {
@@ -44,17 +45,26 @@ public class UIBattleManager : MonoBehaviour
         {
             if (i < attackIds.Count)
             {
-                // Buscar el ataque en la lista usando el id
+                // Buscar el ataque correspondiente por su id
                 Attack atk = attackList.ataques.Find(a => a.id == attackIds[i]);
                 if (atk != null)
                 {
-                    attackButtons[i].GetComponentInChildren<Text>().text = atk.nombre;
+                    // Buscar el componente TextMeshProUGUI dentro del botón
+                    TextMeshProUGUI txt = attackButtons[i].GetComponentInChildren<TextMeshProUGUI>();
+                    if (txt != null)
+                    {
+                        txt.text = atk.nombre;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("No se encontró un TextMeshProUGUI en el botón " + i);
+                    }
                     attackButtons[i].gameObject.SetActive(true);
                 }
             }
             else
             {
-                // Si no hay ataque para este botón, lo ocultamos
+                // Si no hay ataque para este botón, se oculta
                 attackButtons[i].gameObject.SetActive(false);
             }
         }

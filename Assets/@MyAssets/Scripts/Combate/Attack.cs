@@ -7,7 +7,7 @@ public class Attack
 {
     public string id;
     public string nombre;
-    public int daño;
+    public int poder;
     public string tipo; // "físico" o "mágico"
     public string elemento;
 }
@@ -23,6 +23,6 @@ public class AttackExecutor
     public static void ExecuteAttack(Monster atacante, Monster defensor, Attack attack)
     {
         Debug.Log(atacante.nombre + " usa " + attack.nombre + " en " + defensor.nombre);
-        defensor.RecibirDaño(attack.daño);
+        defensor.RecibirDaño(attack.poder);
     }
 }

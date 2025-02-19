@@ -2182,8 +2182,14 @@ MonoBehaviour:
   enemyHealthSlider: {fileID: 1211496911}
   attackPanel: {fileID: 683874681}
   monsterPanel: {fileID: 133956483}
-  attackButtons: []
-  monsterButtons: []
+  attackButtons:
+  - {fileID: 40475918}
+  - {fileID: 1081039350}
+  - {fileID: 114866912}
+  monsterButtons:
+  - {fileID: 1629627299}
+  - {fileID: 259780610}
+  - {fileID: 1850482486}
 --- !u!1 &572032018
 GameObject:
   m_ObjectHideFlags: 0
