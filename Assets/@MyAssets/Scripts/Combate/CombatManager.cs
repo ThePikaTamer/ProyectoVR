@@ -17,6 +17,9 @@ public class CombatManager : MonoBehaviour
 
     private System.Random rng = new System.Random();
 
+    public UIBattleManager uiBattleManager;
+
+
     void Start()
     {
         // Para este ejemplo, se asigna el primer monstruo al jugador y el segundo al rival
@@ -30,6 +33,9 @@ public class CombatManager : MonoBehaviour
 
             playerCurrent = playerMonsters[0];
             enemyCurrent = enemyMonsters[0];
+
+            // Llamar a actualizar la UI con los ataques disponibles para el monstruo del jugador
+            uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
 
             Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
         }

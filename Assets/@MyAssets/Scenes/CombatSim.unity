@@ -2150,6 +2150,7 @@ MonoBehaviour:
   jsonLoader: {fileID: 507530784}
   playerMonsters: []
   enemyMonsters: []
+  uiBattleManager: {fileID: 507530785}
 --- !u!114 &507530784
 MonoBehaviour:
   m_ObjectHideFlags: 0
