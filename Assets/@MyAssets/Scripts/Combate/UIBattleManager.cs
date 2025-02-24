@@ -20,6 +20,9 @@ public class UIBattleManager : MonoBehaviour
     // Botones para la lista de monstruos (por ejemplo, al cambiar de monstruo)
     public List<Button> monsterButtons;
 
+    // Referencia al CombatManager
+    public CombatManager combatManager;
+
     // Actualiza los sliders con la vida actual y máxima de cada monstruo
     public void UpdateHealthSliders(int playerCurrent, int playerMax, int enemyCurrent, int enemyMax)
     {
@@ -59,6 +62,16 @@ public class UIBattleManager : MonoBehaviour
                     {
                         Debug.LogWarning("No se encontró un TextMeshProUGUI en el botón " + i);
                     }
+
+                    // Remover listeners previos para evitar llamadas duplicadas
+                    attackButtons[i].onClick.RemoveAllListeners();
+
+                    // Es importante capturar el valor actual de atk.id en una variable local
+                    string currentAttackId = atk.id;
+                    attackButtons[i].onClick.AddListener(() => {
+                        combatManager.ExecuteTurnWrapper(currentAttackId);
+                    });
+
                     attackButtons[i].gameObject.SetActive(true);
                 }
             }

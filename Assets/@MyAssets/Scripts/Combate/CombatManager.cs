@@ -28,7 +28,7 @@ public class CombatManager : MonoBehaviour
             playerMonsters = new List<Monster>();
             enemyMonsters = new List<Monster>();
 
-            playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
+            playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);
             enemyMonsters.Add(jsonLoader.monsterList.monstruos[1]);
 
             playerCurrent = playerMonsters[0];
@@ -150,6 +150,12 @@ public class CombatManager : MonoBehaviour
         }
 
         CheckCombatEnd();
+    }
+
+    public void ExecuteTurnWrapper(string attackId)
+    {
+        // Llama a ExecuteTurn con el ataque seleccionado y false para no cambiar de monstruo
+        ExecuteTurn(attackId, false);
     }
 
     private Attack GetAttackById(string attackId)

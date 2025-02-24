@@ -251,19 +251,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 40475919}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 507530780}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &40475919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2191,6 +2179,7 @@ MonoBehaviour:
   - {fileID: 1629627299}
   - {fileID: 259780610}
   - {fileID: 1850482486}
+  combatManager: {fileID: 507530783}
 --- !u!1 &572032018
 GameObject:
   m_ObjectHideFlags: 0
