@@ -74,6 +74,10 @@ public class CombatManager : MonoBehaviour
             }
             ExecuteEnemyAttack();
             CheckCombatEnd();
+
+            // Actualiza la UI después de cambiar de monstruo
+            uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
+                                                  enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
             return;
         }
 
@@ -150,6 +154,13 @@ public class CombatManager : MonoBehaviour
         }
 
         CheckCombatEnd();
+
+        // Actualizar sliders después de ejecutar el turno
+        if (uiBattleManager != null)
+        {
+            uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
+                                                  enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
+        }
     }
 
     public void ExecuteTurnWrapper(string attackId)
