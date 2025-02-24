@@ -28,14 +28,17 @@ public class CombatManager : MonoBehaviour
             playerMonsters = new List<Monster>();
             enemyMonsters = new List<Monster>();
 
+            playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
             playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);
             enemyMonsters.Add(jsonLoader.monsterList.monstruos[1]);
+            enemyMonsters.Add(jsonLoader.monsterList.monstruos[2]);
 
             playerCurrent = playerMonsters[0];
             enemyCurrent = enemyMonsters[0];
 
             // Llamar a actualizar la UI con los ataques disponibles para el monstruo del jugador
             uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
+            uiBattleManager.SetupMonsterButtons(playerMonsters);
 
             Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
         }
@@ -150,6 +153,14 @@ public class CombatManager : MonoBehaviour
             {
                 playerCurrent = nextPlayer;
                 Debug.Log("El jugador envía a " + playerCurrent.nombre);
+
+                // Actualiza la UI para reflejar los ataques del nuevo monstruo
+                if (uiBattleManager != null && jsonLoader != null)
+                {
+                    uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
+                    uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
+                                                          enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
+                }
             }
         }
 
@@ -195,6 +206,54 @@ public class CombatManager : MonoBehaviour
         {
             Debug.Log("El enemigo ataca con " + enemyAttack.nombre);
             AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack);
+        }
+    }
+
+    public void ChangePlayerMonster(int index)
+    {
+        // Comprueba que el índice sea válido
+        if (index < 0 || index >= playerMonsters.Count)
+        {
+            Debug.Log("Índice de monstruo no válido.");
+            return;
+        }
+
+        Monster selectedMonster = playerMonsters[index];
+
+        // Si el monstruo está derrotado o ya es el actual, lo notifica y no cambia
+        if (selectedMonster.IsDefeated())
+        {
+            Debug.Log("El monstruo " + selectedMonster.nombre + " está derrotado y no puede ser seleccionado.");
+            return;
+        }
+        if (selectedMonster == playerCurrent)
+        {
+            Debug.Log("Ya estás usando a " + selectedMonster.nombre);
+            return;
+        }
+
+        // Cambia al monstruo seleccionado y actualiza la UI
+        playerCurrent = selectedMonster;
+        Debug.Log("El jugador ha cambiado a: " + playerCurrent.nombre);
+
+        // Actualiza el slider de vida (suponiendo que enemyCurrent sigue igual)
+        if (uiBattleManager != null)
+        {
+            uiBattleManager.UpdateHealthSliders(
+                playerCurrent.currentHealth, playerCurrent.puntosSalud,
+                enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
+        }
+
+        // Actualiza los botones de ataque para que muestren los movimientos del nuevo monstruo
+        if (uiBattleManager != null && jsonLoader != null)
+        {
+            uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
+        }
+
+        // Oculta el panel de cambio de monstruo
+        if (uiBattleManager != null)
+        {
+            uiBattleManager.ShowMonsterPanel(false);
         }
     }
 

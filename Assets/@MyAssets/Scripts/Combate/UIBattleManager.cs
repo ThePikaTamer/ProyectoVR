@@ -90,7 +90,24 @@ public class UIBattleManager : MonoBehaviour
         {
             if (i < monsters.Count)
             {
-                monsterButtons[i].GetComponentInChildren<Text>().text = monsters[i].nombre;
+                Monster m = monsters[i];
+                TextMeshProUGUI txt = monsterButtons[i].GetComponentInChildren<TextMeshProUGUI>();
+                if (txt != null)
+                {
+                    txt.text = m.nombre;
+                }
+                else
+                {
+                    Debug.LogWarning("No se encontró un TextMeshProUGUI en el botón de monstruo " + i);
+                }
+
+                // Remueve cualquier listener previo y añade uno nuevo para cambiar al monstruo correspondiente
+                monsterButtons[i].onClick.RemoveAllListeners();
+                int index = i; // Capturamos el índice actual para usarlo en la lambda
+                monsterButtons[i].onClick.AddListener(() => {
+                    combatManager.ChangePlayerMonster(index);
+                });
+
                 monsterButtons[i].gameObject.SetActive(true);
             }
             else
@@ -107,9 +124,9 @@ public class UIBattleManager : MonoBehaviour
             attackPanel.SetActive(show);
     }
 
+    // Método para mostrar u ocultar el panel de cambio de monstruo
     public void ShowMonsterPanel(bool show)
     {
-        if (monsterPanel != null)
-            monsterPanel.SetActive(show);
+        gameObject.SetActive(show);
     }
 }
