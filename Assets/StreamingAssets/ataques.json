@@ -4,77 +4,77 @@
             "id": "placaje",
             "nombre": "Placaje",
             "poder": 15,
-            "tipo": "físico",
+            "tipo": "fÃ­sico",
             "elemento": "ninguno"
         },
         {
             "id": "aquagolpe",
             "nombre": "Aquagolpe",
             "poder": 30,
-            "tipo": "físico",
+            "tipo": "fÃ­sico",
             "elemento": "agua"
         },
         {
             "id": "corte",
             "nombre": "Corte",
             "poder": 15,
-            "tipo": "físico",
+            "tipo": "fÃ­sico",
             "elemento": "ninguno"
         },
         {
             "id": "viento_cortante",
             "nombre": "Viento Cortante",
             "poder": 25,
-            "tipo": "físico",
+            "tipo": "fÃ­sico",
             "elemento": "viento"
         },
         {
             "id": "mordisco",
             "nombre": "Mordisco",
             "poder": 35,
-            "tipo": "físico",
+            "tipo": "fÃ­sico",
             "elemento": "ninguno"
         },
         {
             "id": "temblor",
             "nombre": "Temblor",
             "poder": 50,
-            "tipo": "físico",
+            "tipo": "fÃ­sico",
             "elemento": "tierra"
         },
         {
             "id": "escupitajo",
             "nombre": "Escupitajo",
             "poder": 10,
-            "tipo": "mágico",
+            "tipo": "mÃ¡gico",
             "elemento": "agua"
         },
         {
             "id": "llama",
             "nombre": "Llama",
             "poder": 35,
-            "tipo": "mágico",
+            "tipo": "mÃ¡gico",
             "elemento": "fuego"
         },
         {
             "id": "deslumbrar",
             "nombre": "Deslumbrar",
             "poder": 10,
-            "tipo": "mágico",
+            "tipo": "mÃ¡gico",
             "elemento": "luz"
         },
         {
             "id": "orbe_oscuro",
             "nombre": "Orbe Oscuro",
             "poder": 15,
-            "tipo": "mágico",
+            "tipo": "mÃ¡gico",
             "elemento": "oscuridad"
         },
         {
             "id": "tornado",
             "nombre": "Tornado",
             "poder": 10,
-            "tipo": "mágico",
+            "tipo": "mÃ¡gico",
             "elemento": "viento"
         }
     ]
