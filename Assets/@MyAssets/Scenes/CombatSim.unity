@@ -2180,6 +2180,8 @@ MonoBehaviour:
   - {fileID: 259780610}
   - {fileID: 1850482486}
   combatManager: {fileID: 507530783}
+  playerMon: {fileID: 1144415397}
+  rivalMon: {fileID: 1668732126}
 --- !u!1 &572032018
 GameObject:
   m_ObjectHideFlags: 0

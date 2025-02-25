@@ -23,6 +23,10 @@ public class UIBattleManager : MonoBehaviour
     // Referencia al CombatManager
     public CombatManager combatManager;
 
+    //nombres de los monstruos
+    public TMP_Text playerMon;
+    public TMP_Text rivalMon;
+
     // Actualiza los sliders con la vida actual y máxima de cada monstruo
     public void UpdateHealthSliders(int playerCurrent, int playerMax, int enemyCurrent, int enemyMax)
     {

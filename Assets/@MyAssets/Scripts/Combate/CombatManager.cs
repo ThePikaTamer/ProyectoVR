@@ -39,6 +39,8 @@ public class CombatManager : MonoBehaviour
             // Llamar a actualizar la UI con los ataques disponibles para el monstruo del jugador
             uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
             uiBattleManager.SetupMonsterButtons(playerMonsters);
+            uiBattleManager.playerMon.text = playerCurrent.nombre;
+            uiBattleManager.rivalMon.text = enemyCurrent.nombre;
 
             Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
         }
@@ -138,10 +140,12 @@ public class CombatManager : MonoBehaviour
         {
             Debug.Log(enemyCurrent.nombre + " ha sido derrotado.");
             Monster nextEnemy = GetNextAvailableEnemyMonster();
+
             if (nextEnemy != null)
             {
                 enemyCurrent = nextEnemy;
                 Debug.Log("El enemigo envía a " + enemyCurrent.nombre);
+                uiBattleManager.rivalMon.text = enemyCurrent.nombre;
             }
         }
 
@@ -160,6 +164,7 @@ public class CombatManager : MonoBehaviour
                     uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
                     uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
                                                           enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
+                    uiBattleManager.playerMon.text = playerCurrent.nombre;
                 }
             }
         }
