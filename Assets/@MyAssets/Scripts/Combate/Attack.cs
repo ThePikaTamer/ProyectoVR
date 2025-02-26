@@ -20,9 +20,60 @@ public class AttackList
 
 public class AttackExecutor
 {
+    public static ElementosData elementosData;
+
     public static void ExecuteAttack(Monster atacante, Monster defensor, Attack attack)
     {
-        Debug.Log(atacante.nombre + " usa " + attack.nombre + " en " + defensor.nombre);
-        defensor.RecibirDaño(attack.poder);
+        // Para este ejemplo, E siempre será 1.
+        float efectividad = 1f;
+        string attackElement = attack.elemento;
+
+        // Si el ataque tiene un elemento (distinto de "ninguno") y tenemos datos de elementos
+        if (attackElement != "ninguno" && elementosData != null)
+        {
+            // Tomamos el primer elemento del defensor (suponiendo que tiene al menos uno)
+            string defenderElement = (defensor.elemento != null && defensor.elemento.Count > 0) ? defensor.elemento[0] : "";
+            efectividad = GetEffectiveness(attackElement, defenderElement);
+        }
+
+        // Determinar el bonus (B): si el elemento del atacante coincide con el elemento del ataque
+        float bonus = 1f;
+        string attackerElement = (atacante.elemento != null && atacante.elemento.Count > 0) ? atacante.elemento[0] : "";
+        if (attackElement != "ninguno" && attackerElement == attackElement)
+        {
+            bonus = 1.3f;
+        }
+
+        // Según el tipo de ataque, usamos la estadística adecuada.
+        // Asumimos que attack.tipo es "físico" o "mágico".
+        int estadisticaAtaque = (attack.tipo == "físico") ? atacante.ataque : atacante.magia;
+        int estadisticaDefensa = (attack.tipo == "físico") ? defensor.defensa : defensor.resistencia;
+
+        // Calcula el daño efectivo usando la fórmula: (((P + A) * E) * B) – D
+        float damageCalculated = (((attack.poder + estadisticaAtaque) * efectividad) * bonus) - estadisticaDefensa;
+        // Se asegura que se cause al menos 1 punto de daño
+        int finalDamage = Mathf.Max(Mathf.RoundToInt(damageCalculated), 1);
+
+
+        Debug.Log(atacante.nombre + " usa " + attack.nombre + " en " + defensor.nombre + " causando " + finalDamage + " de daño.");
+        defensor.RecibirDaño(finalDamage);
+    }
+
+    // Método auxiliar que determina la efectividad según la relación entre el elemento del ataque y el del defensor.
+    private static float GetEffectiveness(string attackElement, string defenderElement)
+    {
+        float result = 1f;
+        if (elementosData != null)
+        {
+            if (elementosData.IsEffective(attackElement, defenderElement))
+            {
+                result = 2f;
+            }
+            else if (elementosData.IsResistant(attackElement, defenderElement))
+            {
+                result = 0.5f;
+            }
+        }
+        return result;
     }
 }

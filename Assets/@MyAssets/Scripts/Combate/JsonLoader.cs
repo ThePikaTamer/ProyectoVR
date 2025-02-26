@@ -2,12 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
+using System.IO;
 
 public class JsonLoader : MonoBehaviour
 {
     public MonsterList monsterList;
     public AttackList attackList;
-    // Si en el futuro quieres usar los datos de elementos, crea una clase similar
+    //public ElementosData elementosData;
 
     void Awake()
     {
@@ -16,9 +17,9 @@ public class JsonLoader : MonoBehaviour
 
     IEnumerator LoadData()
     {
-        string monstruosPath = System.IO.Path.Combine(Application.streamingAssetsPath, "monstruos.json");
-        string ataquesPath = System.IO.Path.Combine(Application.streamingAssetsPath, "ataques.json");
-        string elementosPath = System.IO.Path.Combine(Application.streamingAssetsPath, "elementos.json");
+        string monstruosPath = Path.Combine(Application.streamingAssetsPath, "monstruos.json");
+        string ataquesPath = Path.Combine(Application.streamingAssetsPath, "ataques.json");
+        string elementosPath = Path.Combine(Application.streamingAssetsPath, "elementos.json");
 
         // Cargar monstruos.json
         UnityWebRequest requestMonstruos = UnityWebRequest.Get(monstruosPath);
@@ -49,6 +50,19 @@ public class JsonLoader : MonoBehaviour
         else
         {
             attackList = JsonUtility.FromJson<AttackList>(requestAtaques.downloadHandler.text);
+        }
+
+        // Cargar elementos.json
+        UnityWebRequest requestElementos = UnityWebRequest.Get(elementosPath);
+        yield return requestElementos.SendWebRequest();
+        if (requestElementos.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError("Error cargando elementos.json: " + requestElementos.error);
+        }
+        else
+        {
+            ElementosData elementosData = JsonUtility.FromJson<ElementosData>(requestElementos.downloadHandler.text);
+            AttackExecutor.elementosData = elementosData;
         }
     }
 }

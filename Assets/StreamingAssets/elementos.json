@@ -1,18 +1,18 @@
 {
-    "efectividades": {
-        "fuego": ["viento"],
-        "agua": ["fuego"],
-        "viento": ["tierra"],
-        "tierra": ["agua"],
-        "oscuridad": ["luz"],
-        "luz": ["oscuridad"]
-    },
-    "resistencias": {
-        "fuego": ["fuego", "tierra"],
-        "agua": ["agua", "viento"],
-        "viento": ["agua"],
-        "tierra": ["fuego"],
-        "oscuridad": ["oscuridad"],
-        "luz": ["luz"]
-    }
+    "efectividades": [
+        { "key": "fuego", "values": ["viento"] },
+        { "key": "agua", "values": ["fuego"] },
+        { "key": "viento", "values": ["tierra"] },
+        { "key": "tierra", "values": ["agua"] },
+        { "key": "oscuridad", "values": ["luz"] },
+        { "key": "luz", "values": ["oscuridad"] }
+    ],
+    "resistencias": [
+        { "key": "fuego", "values": ["fuego", "tierra"] },
+        { "key": "agua", "values": ["agua", "viento"] },
+        { "key": "viento", "values": ["agua"] },
+        { "key": "tierra", "values": ["fuego"] },
+        { "key": "oscuridad", "values": ["oscuridad"] },
+        { "key": "luz", "values": ["luz"] }
+    ]
 }
