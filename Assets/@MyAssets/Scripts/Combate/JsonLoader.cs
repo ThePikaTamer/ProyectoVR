@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 using System.IO;
+using UnityEngine.Events;
 
 public class JsonLoader : MonoBehaviour
 {
@@ -10,8 +11,13 @@ public class JsonLoader : MonoBehaviour
     public AttackList attackList;
     //public ElementosData elementosData;
 
+    public UnityEvent onJsonLoaded;
+
     void Awake()
     {
+        if (onJsonLoaded == null)
+            onJsonLoaded = new UnityEvent();
+
         StartCoroutine(LoadData());
     }
 
@@ -64,5 +70,8 @@ public class JsonLoader : MonoBehaviour
             ElementosData elementosData = JsonUtility.FromJson<ElementosData>(requestElementos.downloadHandler.text);
             AttackExecutor.elementosData = elementosData;
         }
+
+        //unity event UnityEvent blabla = new UnityEvent();  blabla.Invoke();
+        onJsonLoaded.Invoke();
     }
 }

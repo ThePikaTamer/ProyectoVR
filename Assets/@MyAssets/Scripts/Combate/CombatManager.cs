@@ -6,6 +6,7 @@ using System;
 public class CombatManager : MonoBehaviour
 {
     public JsonLoader jsonLoader;
+    public DialogManager dialogManager;
 
     // Listas de monstruos para el jugador y el rival
     public List<Monster> playerMonsters;
@@ -20,8 +21,54 @@ public class CombatManager : MonoBehaviour
     public UIBattleManager uiBattleManager;
 
 
-    void Start()
+    void Awake()
     {
+        // Suscribirse al evento de finalización de carga
+        if (jsonLoader != null)
+        {
+            jsonLoader.onJsonLoaded.AddListener(InitCombat);
+        }
+        else
+        {
+            Debug.LogError("Referencia a JsonLoader no asignada.");
+        }
+    }
+
+    // Este método se llamará cuando los JSON se hayan cargado
+    void InitCombat()
+    {
+        if (jsonLoader.monsterList == null)
+        {
+            Debug.LogError("No se han cargado los monstruos correctamente.");
+            return;
+        }
+
+        // Configuración de los monstruos: ejemplo de asignación
+        playerMonsters = new List<Monster>();
+        enemyMonsters = new List<Monster>();
+
+        playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
+        // Puedes añadir más monstruos según necesites
+        playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);
+
+        enemyMonsters.Add(jsonLoader.monsterList.monstruos[1]);
+        enemyMonsters.Add(jsonLoader.monsterList.monstruos[2]);
+
+        playerCurrent = playerMonsters[0];
+        enemyCurrent = enemyMonsters[0];
+
+        Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
+
+        // Configura la UI con los ataques y monstruos del jugador
+        uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
+        uiBattleManager.SetupMonsterButtons(playerMonsters);
+        uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
+                                            enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
+    }
+
+    /*void Start()
+    { 
+        
         // Para este ejemplo, se asigna el primer monstruo al jugador y el segundo al rival
         if (jsonLoader != null && jsonLoader.monsterList != null && jsonLoader.monsterList.monstruos.Count >= 2)
         {
@@ -48,7 +95,7 @@ public class CombatManager : MonoBehaviour
         {
             Debug.LogError("No se han cargado los monstruos correctamente.");
         }
-    }
+    }*/
 
     /// <summary>
     /// Ejecuta el turno actual.
