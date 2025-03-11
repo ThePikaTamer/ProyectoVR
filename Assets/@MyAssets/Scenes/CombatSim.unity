@@ -251,7 +251,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 40475919}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 683874681}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &40475919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -684,7 +696,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 114866913}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 683874681}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &114866913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2228,6 +2252,7 @@ GameObject:
   - component: {fileID: 507530784}
   - component: {fileID: 507530783}
   - component: {fileID: 507530785}
+  - component: {fileID: 507530786}
   m_Layer: 0
   m_Name: BattleSystem
   m_TagString: Untagged
@@ -2263,6 +2288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jsonLoader: {fileID: 507530784}
+  dialogManager: {fileID: 507530786}
   playerMonsters: []
   enemyMonsters: []
   uiBattleManager: {fileID: 507530785}
@@ -2313,6 +2339,22 @@ MonoBehaviour:
   playerMon: {fileID: 1144415397}
   rivalMon: {fileID: 1668732126}
   dialogText: {fileID: 0}
+--- !u!114 &507530786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507530780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e02beef0156214a9b49382207b9fab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogText: {fileID: 1095792368}
+  actionPanel: {fileID: 795182084}
+  typeDelay: 0.05
+  holdTime: 1
 --- !u!1 &572032018
 GameObject:
   m_ObjectHideFlags: 0
@@ -3082,7 +3124,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1081039351}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 683874681}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1081039351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3132,7 +3186,6 @@ GameObject:
   - component: {fileID: 1095792367}
   - component: {fileID: 1095792369}
   - component: {fileID: 1095792368}
-  - component: {fileID: 1095792370}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3256,20 +3309,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1095792366}
   m_CullTransparentMesh: 1
---- !u!114 &1095792370
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1095792366}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45e02beef0156214a9b49382207b9fab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  delay: 0.1
-  fullText: 'Start battle '
 --- !u!1 &1101320620
 GameObject:
   m_ObjectHideFlags: 0
@@ -9489,19 +9528,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1629627300}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1629627300
 MonoBehaviour:
   m_ObjectHideFlags: 0

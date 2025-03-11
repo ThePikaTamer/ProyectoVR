@@ -20,7 +20,6 @@ public class CombatManager : MonoBehaviour
 
     public UIBattleManager uiBattleManager;
 
-
     void Awake()
     {
         // Suscribirse al evento de finalización de carga
@@ -58,79 +57,57 @@ public class CombatManager : MonoBehaviour
         enemyCurrent = enemyMonsters[0];
 
         Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
+        StartCoroutine(dialogManager.ShowDialog("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre));
 
         // Configura la UI con los ataques y monstruos del jugador
-        uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
-        uiBattleManager.SetupMonsterButtons(playerMonsters);
-        uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
-                                            enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
-    }
-
-    /*void Start()
-    { 
-        
-        // Para este ejemplo, se asigna el primer monstruo al jugador y el segundo al rival
-        if (jsonLoader != null && jsonLoader.monsterList != null && jsonLoader.monsterList.monstruos.Count >= 2)
+        if (uiBattleManager != null)
         {
-            playerMonsters = new List<Monster>();
-            enemyMonsters = new List<Monster>();
-
-            playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
-            playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);
-            enemyMonsters.Add(jsonLoader.monsterList.monstruos[1]);
-            enemyMonsters.Add(jsonLoader.monsterList.monstruos[2]);
-
-            playerCurrent = playerMonsters[0];
-            enemyCurrent = enemyMonsters[0];
-
-            // Llamar a actualizar la UI con los ataques disponibles para el monstruo del jugador
             uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);
             uiBattleManager.SetupMonsterButtons(playerMonsters);
+            uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
+                                                enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
             uiBattleManager.playerMon.text = playerCurrent.nombre;
             uiBattleManager.rivalMon.text = enemyCurrent.nombre;
-
-            Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
         }
-        else
-        {
-            Debug.LogError("No se han cargado los monstruos correctamente.");
-        }
-    }*/
+    }
 
     /// <summary>
     /// Ejecuta el turno actual.
     /// playerAttackId: id del ataque elegido por el jugador.
     /// changeMonster: si es true, el jugador cambia de monstruo en lugar de atacar.
     /// </summary>
-    public void ExecuteTurn(string playerAttackId, bool changeMonster = false)
+    public IEnumerator ExecuteTurn(string playerAttackId, bool changeMonster = false)
     {
         if (playerCurrent == null || enemyCurrent == null)
         {
             Debug.Log("Combate terminado.");
-            return;
+            yield break;
         }
 
         // Si el jugador decide cambiar de monstruo, se salta su ataque y el rival ataca.
         if (changeMonster)
         {
             Debug.Log(playerCurrent.nombre + " se retira para cambiar de monstruo.");
+            yield return StartCoroutine(dialogManager.ShowDialog(playerCurrent.nombre + " se retira para cambiar de monstruo."));
             Monster newMonster = GetNextAvailablePlayerMonster();
             if (newMonster != null)
             {
                 playerCurrent = newMonster;
                 Debug.Log("Nuevo monstruo del jugador: " + playerCurrent.nombre);
+                yield return StartCoroutine(dialogManager.ShowDialog("Nuevo monstruo del jugador: " + playerCurrent.nombre));
             }
             else
             {
                 Debug.Log("No hay más monstruos disponibles para el jugador.");
+                yield return StartCoroutine(dialogManager.ShowDialog("No hay más monstruos disponibles para el jugador."));
             }
-            ExecuteEnemyAttack();
+            yield return StartCoroutine(ExecuteEnemyAttackCoroutine());
             CheckCombatEnd();
 
             // Actualiza la UI después de cambiar de monstruo
             uiBattleManager.UpdateHealthSliders(playerCurrent.currentHealth, playerCurrent.puntosSalud,
                                                   enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
-            return;
+            yield break;
         }
 
         // Se obtiene el ataque elegido por el jugador.
@@ -138,37 +115,37 @@ public class CombatManager : MonoBehaviour
         if (playerAttack == null)
         {
             Debug.LogError("Ataque no encontrado: " + playerAttackId);
-            return;
+            yield break;
         }
 
         // El enemigo elige un ataque aleatorio
         Attack enemyAttack = GetRandomEnemyAttack();
 
         // Se decide el orden de ataque según la velocidad
-        List<Action> turnOrder = new List<Action>();
+        List<Func<IEnumerator>> turnOrder = new List<Func<IEnumerator>>();
 
         if (playerCurrent.velocidad > enemyCurrent.velocidad)
         {
-            turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack));
-            turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack));
+            turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack, dialogManager));
+            turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack, dialogManager));
         }
         else if (playerCurrent.velocidad < enemyCurrent.velocidad)
         {
-            turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack));
-            turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack));
+            turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack, dialogManager));
+            turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack, dialogManager));
         }
         else
         {
             // En caso de empate, se decide aleatoriamente
             if (rng.Next(0, 2) == 0)
             {
-                turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack));
-                turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack));
+                turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack, dialogManager));
+                turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack, dialogManager));
             }
             else
             {
-                turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack));
-                turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack));
+                turnOrder.Add(() => AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack, dialogManager));
+                turnOrder.Add(() => AttackExecutor.ExecuteAttack(playerCurrent, enemyCurrent, playerAttack, dialogManager));
             }
         }
 
@@ -179,19 +156,21 @@ public class CombatManager : MonoBehaviour
             if (playerCurrent.IsDefeated() || enemyCurrent.IsDefeated())
                 break;
 
-            action.Invoke();
+            yield return StartCoroutine(action.Invoke());
         }
 
         // Verificamos si alguno de los monstruos ha sido derrotado y cambiamos si es necesario
         if (enemyCurrent.IsDefeated())
         {
             Debug.Log(enemyCurrent.nombre + " ha sido derrotado.");
+            yield return StartCoroutine(dialogManager.ShowDialog(enemyCurrent.nombre + " ha sido derrotado."));
             Monster nextEnemy = GetNextAvailableEnemyMonster();
 
             if (nextEnemy != null)
             {
                 enemyCurrent = nextEnemy;
                 Debug.Log("El enemigo envía a " + enemyCurrent.nombre);
+                yield return StartCoroutine(dialogManager.ShowDialog("El enemigo envía a " + enemyCurrent.nombre));
                 uiBattleManager.rivalMon.text = enemyCurrent.nombre;
             }
         }
@@ -199,11 +178,13 @@ public class CombatManager : MonoBehaviour
         if (playerCurrent.IsDefeated())
         {
             Debug.Log(playerCurrent.nombre + " ha sido derrotado.");
+            yield return StartCoroutine(dialogManager.ShowDialog(playerCurrent.nombre + " ha sido derrotado."));
             Monster nextPlayer = GetNextAvailablePlayerMonster();
             if (nextPlayer != null)
             {
                 playerCurrent = nextPlayer;
                 Debug.Log("El jugador envía a " + playerCurrent.nombre);
+                yield return StartCoroutine(dialogManager.ShowDialog("El jugador envía a " + playerCurrent.nombre));
 
                 // Actualiza la UI para reflejar los ataques del nuevo monstruo
                 if (uiBattleManager != null && jsonLoader != null)
@@ -229,7 +210,7 @@ public class CombatManager : MonoBehaviour
     public void ExecuteTurnWrapper(string attackId)
     {
         // Llama a ExecuteTurn con el ataque seleccionado y false para no cambiar de monstruo
-        ExecuteTurn(attackId, false);
+        StartCoroutine(ExecuteTurn(attackId, false));
     }
 
     private Attack GetAttackById(string attackId)
@@ -251,13 +232,14 @@ public class CombatManager : MonoBehaviour
         return GetAttackById(attackId);
     }
 
-    private void ExecuteEnemyAttack()
+    private IEnumerator ExecuteEnemyAttackCoroutine()
     {
         Attack enemyAttack = GetRandomEnemyAttack();
         if (enemyAttack != null)
         {
             Debug.Log("El enemigo ataca con " + enemyAttack.nombre);
-            AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack);
+            yield return StartCoroutine(dialogManager.ShowDialog("El enemigo ataca con " + enemyAttack.nombre));
+            yield return StartCoroutine(AttackExecutor.ExecuteAttack(enemyCurrent, playerCurrent, enemyAttack, dialogManager));
         }
     }
 
@@ -287,6 +269,8 @@ public class CombatManager : MonoBehaviour
         // Cambia al monstruo seleccionado y actualiza la UI
         playerCurrent = selectedMonster;
         Debug.Log("El jugador ha cambiado a: " + playerCurrent.nombre);
+        StartCoroutine(dialogManager.ShowDialog("El jugador ha cambiado a: " + playerCurrent.nombre));
+        uiBattleManager.playerMon.text = playerCurrent.nombre;
 
         // Actualiza el slider de vida (suponiendo que enemyCurrent sigue igual)
         if (uiBattleManager != null)

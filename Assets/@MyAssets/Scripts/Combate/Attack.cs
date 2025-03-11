@@ -22,9 +22,9 @@ public class AttackExecutor
 {
     public static ElementosData elementosData;
 
-    public static void ExecuteAttack(Monster atacante, Monster defensor, Attack attack)
+    public static IEnumerator ExecuteAttack(Monster atacante, Monster defensor, Attack attack, DialogManager dialogManager)
     {
-        // Para este ejemplo, E siempre será 1.
+        // Para este ejemplo, E siempre será 1 por defecto.
         float efectividad = 1f;
         string attackElement = attack.elemento;
 
@@ -54,9 +54,22 @@ public class AttackExecutor
         // Se asegura que se cause al menos 1 punto de daño
         int finalDamage = Mathf.Max(Mathf.RoundToInt(damageCalculated), 1);
 
+        string message = atacante.nombre + " usa " + attack.nombre + " en " + defensor.nombre + " causando " + finalDamage + " de daño.";
+        Debug.Log(message);
+        yield return dialogManager.ShowDialog(message);
 
-        Debug.Log(atacante.nombre + " usa " + attack.nombre + " en " + defensor.nombre + " causando " + finalDamage + " de daño.");
+        // Mostrar mensaje de efectividad si aplica
+        if (efectividad == 2f)
+        {
+            yield return dialogManager.ShowDialog("Es super efectivo.");
+        }
+        else if (efectividad == 0.5f)
+        {
+            yield return dialogManager.ShowDialog("Es poco efectivo.");
+        }
+
         defensor.RecibirDaño(finalDamage);
+        yield break;
     }
 
     // Método auxiliar que determina la efectividad según la relación entre el elemento del ataque y el del defensor.

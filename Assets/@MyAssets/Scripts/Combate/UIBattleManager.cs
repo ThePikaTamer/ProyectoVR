@@ -132,6 +132,7 @@ public class UIBattleManager : MonoBehaviour
     // Método para mostrar u ocultar el panel de cambio de monstruo
     public void ShowMonsterPanel(bool show)
     {
-        gameObject.SetActive(show);
+        if (monsterPanel != null)
+            monsterPanel.SetActive(show);
     }
 }
