@@ -6,8 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/@MyAssets/Scenes/MainLoby.unity
+    guid: 67483ba0f14b7094c9ffc1e73a9ff3ed
+  - enabled: 1
+    path: Assets/@MyAssets/Scenes/SlimeScene.unity
+    guid: f52dccc4c01daac4f90a5dc17ac77a05
+  - enabled: 1
+    path: Assets/@MyAssets/Scenes/WillOWhispScene_v2.unity
+    guid: ab209b0ff8fbe9f4094d33aad8848dbe
+  - enabled: 1
+    path: Assets/@MyAssets/Scenes/BatScene.unity
+    guid: 3d580e6c2e4e9a04b837d6861d9d4242
+  - enabled: 1
     path: Assets/@MyAssets/Scenes/WyrmScene.unity
     guid: b3b1d7047a959364b9db9b5fab87c329
+  - enabled: 1
+    path: Assets/@MyAssets/Scenes/CombatSim.unity
+    guid: 51778656568620840aa870beaa7eed38
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: cba4bef23f1377a468d7ee725c6c0018, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: f581d219987d76e47af9f37df43e25dc, type: 2}
