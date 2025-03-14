@@ -27,6 +27,8 @@ public class SlimeRecruit : MonoBehaviour
         {
             catchActive.SetActive(true); //cambiar: animación de slime
             isCatchable.isCatchable=true;
+            GameManager.Instance.LevelSlimeCompleted = true;
+
         }
     }
 
