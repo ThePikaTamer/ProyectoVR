@@ -70,6 +70,23 @@ public class BatController : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Goal")
+        {
+            print("Meta");
+            GameManager.Instance.LevelMurcielagoCompleted = true;
+            Invoke(nameof(returnToMain), 5f);
+        }
+    }
+
+    void returnToMain()
+    {
+        GameManager.Instance.LoadLoby();
+    }
+
+
+
     /* //no va
      // Calcular dirección y distancia entre la linterna y la zona de detección
         Vector3 directionToTarget = (targetZone.position - flashlight.transform.position).normalized;

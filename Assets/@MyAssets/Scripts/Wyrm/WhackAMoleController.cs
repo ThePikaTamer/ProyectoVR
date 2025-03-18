@@ -139,6 +139,14 @@ public class WhackAMoleController : MonoBehaviour
         //script para parar el juego
         Debug.Log("¡Has ganado!");
         StopAllCoroutines(); // Detener todos los coroutines para que el wyrm no se mueva más
+
+        GameManager.Instance.LevelWyrmCompleted = true;
+        Invoke(nameof(returnToMain), 5f);
+    }
+
+    void returnToMain()
+    {
+        GameManager.Instance.LoadLoby();
     }
 
     /*public static WhackAMoleController instance;

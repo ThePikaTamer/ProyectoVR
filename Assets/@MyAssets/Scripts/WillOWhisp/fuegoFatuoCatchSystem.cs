@@ -31,6 +31,14 @@ public class fuegoFatuoCatchSystem : MonoBehaviour
             this.transform.rotation = tip.rotation;
             agent.enabled = false;
             move.enabled = false;
+
+            GameManager.Instance.LevelFuegoFatuoCompleted = true;
+            Invoke(nameof(returnToMain), 5f);
         }
+    }
+
+    void returnToMain()
+    {
+        GameManager.Instance.LoadLoby();
     }
 }

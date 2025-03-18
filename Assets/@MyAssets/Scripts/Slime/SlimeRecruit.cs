@@ -27,8 +27,9 @@ public class SlimeRecruit : MonoBehaviour
         {
             catchActive.SetActive(true); //cambiar: animación de slime
             isCatchable.isCatchable=true;
+            //
             GameManager.Instance.LevelSlimeCompleted = true;
-
+            Invoke(nameof(returnToMain), 5f);
         }
     }
 
@@ -78,6 +79,11 @@ public class SlimeRecruit : MonoBehaviour
     }
 
     //si is Catchable= true--> activar el script de capturar monstruo
+
+    void returnToMain()
+    {
+        GameManager.Instance.LoadLoby();
+    }
 }
 
 //código arreglado con sugerencias de ChatGPT
