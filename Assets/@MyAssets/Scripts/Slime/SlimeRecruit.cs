@@ -26,8 +26,8 @@ public class SlimeRecruit : MonoBehaviour
         if(currentLife>=maxLife)
         {
             catchActive.SetActive(true); //cambiar: animación de slime
-            isCatchable.isCatchable=true;
-            //
+            //isCatchable.isCatchable=true;
+            
             GameManager.Instance.LevelSlimeCompleted = true;
             Invoke(nameof(returnToMain), 5f);
         }
