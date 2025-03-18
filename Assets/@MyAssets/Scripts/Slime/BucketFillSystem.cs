@@ -80,5 +80,3 @@ public class BucketFillSystem : MonoBehaviour
         }
     }
 }
-
-//código arreglado con sugerencias de ChatGPT

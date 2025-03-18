@@ -43,7 +43,21 @@ public class SlimeRecruit : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    /*private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Water" && !isAddingWater) // Verifica que aún no se está invocando
+        {
+            BucketFillSystem bucket = other.GetComponentInParent<BucketFillSystem>();
+
+            if (bucket != null)
+            {
+                isAddingWater = true;
+                InvokeRepeating("AddWaterFromBucket", 1f, 1f);
+            }
+        }
+    }*/
+
+    private void OnParticleCollision(GameObject other)
     {
         if (other.tag == "Water" && !isAddingWater) // Verifica que aún no se está invocando
         {
@@ -56,6 +70,7 @@ public class SlimeRecruit : MonoBehaviour
             }
         }
     }
+
 
     private void OnTriggerExit(Collider other)
     {
@@ -85,5 +100,3 @@ public class SlimeRecruit : MonoBehaviour
         GameManager.Instance.LoadLoby();
     }
 }
-
-//código arreglado con sugerencias de ChatGPT
