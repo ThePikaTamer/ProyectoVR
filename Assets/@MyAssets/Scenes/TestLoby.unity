@@ -252,8 +252,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1313890327}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 1353496062}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
         m_MethodName: LoadSlimeGame
         m_Mode: 1
         m_Arguments:
@@ -950,8 +950,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1313890327}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 1353496062}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
         m_MethodName: LoadBattle1Game
         m_Mode: 1
         m_Arguments:
@@ -1389,8 +1389,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1313890327}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 1353496062}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
         m_MethodName: LoadImpGame
         m_Mode: 1
         m_Arguments:
@@ -6517,8 +6517,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1313890327}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 1353496062}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
         m_MethodName: LoadWoWGame
         m_Mode: 1
         m_Arguments:
@@ -6577,7 +6577,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1313890326}
   - component: {fileID: 1313890327}
-  - component: {fileID: 1313890328}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -6619,13 +6618,30 @@ MonoBehaviour:
   LevelWyrmCompleted: 0
   Battle1Completed: 0
   Battle2Completed: 0
---- !u!114 &1313890328
+--- !u!1 &1353496061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1353496063}
+  - component: {fileID: 1353496062}
+  m_Layer: 0
+  m_Name: LevelUnlock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1353496062
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1313890325}
+  m_GameObject: {fileID: 1353496061}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1382755c597be3e49a43fb7da6cf8c7a, type: 3}
@@ -6635,6 +6651,21 @@ MonoBehaviour:
   btnNivelMurcielago: {fileID: 866957988}
   btnBattle1: {fileID: 654230349}
   btnNivelWyrm: {fileID: 1586260158}
+--- !u!4 &1353496063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353496061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1390217091
 GameObject:
   m_ObjectHideFlags: 0
@@ -7745,8 +7776,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1313890327}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 1353496062}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
         m_MethodName: LoadWyrmGame
         m_Mode: 1
         m_Arguments:
@@ -9793,3 +9824,4 @@ SceneRoots:
   - {fileID: 2092020442}
   - {fileID: 1561299810}
   - {fileID: 795182085}
+  - {fileID: 1353496063}

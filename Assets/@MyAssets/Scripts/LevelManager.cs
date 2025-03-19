@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -24,5 +25,31 @@ public class LevelManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+
+    public void LoadSlimeGame()
+    {
+        SceneManager.LoadScene(1);
+    }
+
+    public void LoadWoWGame()
+    {
+        SceneManager.LoadScene(2);
+    }
+
+    public void LoadImpGame()
+    {
+        SceneManager.LoadScene(3);
+    }
+
+    public void LoadBattle1Game()
+    {
+        SceneManager.LoadScene(5);
+    }
+
+    public void LoadWyrmGame()
+    {
+        SceneManager.LoadScene(4);
     }
 }
