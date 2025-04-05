@@ -46,7 +46,7 @@ public class GameManager : MonoBehaviour
 
     public void LoadLoby()
     {
-        SceneManager.LoadScene(6);//0
+        SceneManager.LoadScene(0);//0
     }
 
     public void LoadSlimeGame()

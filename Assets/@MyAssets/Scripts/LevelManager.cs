@@ -20,7 +20,9 @@ public class LevelManager : MonoBehaviour
         btnNivelFuegoFatuo.interactable = GameManager.Instance.LevelSlimeCompleted;
         btnNivelMurcielago.interactable = GameManager.Instance.LevelSlimeCompleted;
         btnBattle1.interactable = GameManager.Instance.LevelFuegoFatuoCompleted && GameManager.Instance.LevelMurcielagoCompleted;
-        btnNivelWyrm.interactable = GameManager.Instance.Battle1Completed;
+        btnNivelKamaitachi.interactable = GameManager.Instance.Battle1Completed;
+        btnNivelWyrm.interactable = GameManager.Instance.LevelKamaitachiCompleted;
+        btnBattle2.interactable = GameManager.Instance.LevelWyrmCompleted;
     }
 
     // Update is called once per frame
