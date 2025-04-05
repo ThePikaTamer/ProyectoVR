@@ -10,6 +10,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private Button btnNivelMurcielago;
     [SerializeField] private Button btnBattle1;
     [SerializeField] private Button btnNivelWyrm;
+    [SerializeField] private Button btnNivelKamaitachi;
+    [SerializeField] private Button btnBattle2;
 
 
     // Start is called before the first frame update
@@ -51,5 +53,15 @@ public class LevelManager : MonoBehaviour
     public void LoadWyrmGame()
     {
         SceneManager.LoadScene(4);
+    }
+
+    public void LoadBattle2Game()
+    {
+        //SceneManager.LoadScene(5);
+    }
+
+    public void LoadKamaitachiGame()
+    {
+        //SceneManager.LoadScene(4);
     }
 }
