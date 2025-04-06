@@ -8,7 +8,8 @@ public class LightningController : MonoBehaviour
     public GameObject lightning2;
     public GameObject lightning3;
 
-    public GameObject lightningAudio;
+    private AudioSource audioSource;
+    public AudioClip[] lightningAudios;
 
     // Start is called before the first frame update
     void Start()
@@ -17,8 +18,7 @@ public class LightningController : MonoBehaviour
         lightning2.SetActive(false);
         lightning3.SetActive(false);
 
-        lightningAudio.SetActive(false);
-
+        audioSource = gameObject.GetComponent<AudioSource>();
         Invoke("CallLightning", 1.75f);//hacerlo más largo, quizás?
     }
 
@@ -65,12 +65,14 @@ public class LightningController : MonoBehaviour
 
     void CallThunder()
     {
-        lightningAudio.SetActive(true); //añadir más con random para crear más variedad
-        Invoke("EndThunder", 3.4f);
+        //lightningAudio.SetActive(true); //añadir más con random para crear más variedad
+        int r = Random.Range(0, lightningAudios.Length);
+        audioSource.PlayOneShot(lightningAudios[r]);
+        //Invoke("EndThunder", 3.4f);
     }
 
     void EndThunder()
     {
-        lightningAudio.SetActive(false);
+        //lightningAudio.SetActive(false);
     }
 }
