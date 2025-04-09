@@ -20,6 +20,8 @@ public class CombatManager : MonoBehaviour
 
     public UIBattleManager uiBattleManager;
 
+    public MonsterSummon monsterSummon;
+
     void Awake()
     {
         // Suscribirse al evento de finalización de carga
@@ -55,6 +57,13 @@ public class CombatManager : MonoBehaviour
 
         playerCurrent = playerMonsters[0];
         enemyCurrent = enemyMonsters[0];
+
+        // Invocamos para que instancie el modelo 3D del monstruo jugador
+        if (monsterSummon != null)
+        {
+            monsterSummon.SummonMonster(playerCurrent, monsterSummon.playerSpawnPoint);
+            monsterSummon.SummonMonster(enemyCurrent, monsterSummon.enemySpawnPoint);
+        }
 
         Debug.Log("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre);
         StartCoroutine(dialogManager.ShowDialog("Inicio del combate: " + playerCurrent.nombre + " vs " + enemyCurrent.nombre));

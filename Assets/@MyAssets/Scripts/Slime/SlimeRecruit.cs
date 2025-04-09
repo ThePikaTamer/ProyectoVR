@@ -11,7 +11,10 @@ public class SlimeRecruit : MonoBehaviour
 
     private CatchMonster isCatchable;
     public GameObject catchActive;
-    
+
+    [SerializeField] private Animator slimeAnimator;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -23,13 +26,46 @@ public class SlimeRecruit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(currentLife>=maxLife)
+        /*float normalizedLife = Mathf.Clamp01(currentLife / maxLife);
+        slimeAnimator.Play("Revive", 0, normalizedLife);
+        // Si se desea congelar la animación en ese frame, habilitar la siguiente línea:
+        slimeAnimator.speed = 0;
+
+        if (currentLife>=maxLife)
         {
             catchActive.SetActive(true); //cambiar: animación de slime
             //isCatchable.isCatchable=true;
+            slimeAnimator.Play("Idle");
             
-            GameManager.Instance.LevelSlimeCompleted = true;
-            Invoke(nameof(returnToMain), 5f);
+            //GameManager.Instance.LevelSlimeCompleted = true;
+            //Invoke(nameof(returnToMain), 5f);
+        }*/
+
+        if (currentLife < maxLife)
+        {
+            // Actualiza el parámetro para que la transición quede en "Revive"
+            slimeAnimator.SetBool("IsGood", false);
+
+            float normalizedLife = Mathf.Clamp01(currentLife / maxLife);
+            // Reproduce la animación "Revive" en el frame proporcional según la vida
+            slimeAnimator.Play("Revive", 0, normalizedLife);
+            // Congela la animación en ese punto
+            slimeAnimator.speed = 0;
+        }
+        else
+        {
+            // Actualiza el parámetro para activar la transición a Idle
+            slimeAnimator.SetBool("IsGood", true);
+            // Restaura la velocidad para reproducir la animación Idle normalmente
+            slimeAnimator.speed = 1;
+        }
+
+        // Lógica para activar el catchActive y otros eventos de nivel completado
+        if (currentLife >= maxLife)
+        {
+            catchActive.SetActive(true);
+            //GameManager.Instance.LevelSlimeCompleted = true;
+            //Invoke(nameof(returnToMain), 5f);
         }
     }
 
