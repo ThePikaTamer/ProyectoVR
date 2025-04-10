@@ -1035,6 +1035,7 @@ MonoBehaviour:
   speed: 3
   flashlight: {fileID: 1600199004}
   player: {fileID: 1390217092}
+  anim: {fileID: 550673573}
 --- !u!135 &697500721
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -37,6 +37,7 @@ public class BatController : MonoBehaviour
     public Light flashlight; // Asigna aquí el Spot Light de la linterna
     public Transform player; // Objeto del jugador para calcular la dirección de la linterna
     //public Transform targetZone; //EyeTarget
+    public Animator anim;
 
     private NavMeshAgent agent; 
 
@@ -51,6 +52,13 @@ public class BatController : MonoBehaviour
     void Update()
     {
         fleeBat();
+
+        // Cuando no se cumplen las condiciones para huir,
+        // o si el agente ya ha llegado a su destino:
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        {
+            anim.SetBool("IsRunning", false);
+        }
     }
 
     void fleeBat()
@@ -66,6 +74,8 @@ public class BatController : MonoBehaviour
             // Calcular dirección de huida y establecer el destino
             Vector3 fleeDirection = (transform.position - player.position).normalized;
             Vector3 fleePosition = transform.position + fleeDirection * 5f;
+
+            anim.SetBool("IsRunning", true);
             agent.SetDestination(fleePosition);
         }
     }
@@ -111,39 +121,3 @@ public class BatController : MonoBehaviour
      */
 }
 
-
-//chat gpt ...
-
-
-/*
- public float speed = 3.0f;
-    public Light flashlight; // Asigna aquí el Spot Light de la linterna
-    public Transform player; // Objeto del jugador para calcular la dirección de la linterna
-
-    private NavMeshAgent agent;
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        agent = GetComponent<NavMeshAgent>();
-        agent.speed = speed;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        // Calcular la dirección hacia el personaje
-        Vector3 directionToCharacter = (transform.position - flashlight.transform.position).normalized;
-        float angle = Vector3.Angle(flashlight.transform.forward, directionToCharacter);
-        float distance = Vector3.Distance(transform.position, flashlight.transform.position);
-
-        // Verificar si el personaje está dentro del ángulo y rango de la luz
-        if (distance < flashlight.range && angle < flashlight.spotAngle / 2)
-        {
-            // Calcular dirección de huida y establecer el destino
-            Vector3 fleeDirection = (transform.position - player.position).normalized;
-            Vector3 fleePosition = transform.position + fleeDirection * 5f;
-            agent.SetDestination(fleePosition);
-        }
-    }
- */
