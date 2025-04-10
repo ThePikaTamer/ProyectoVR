@@ -71,7 +71,7 @@ public class MonsterSummon : MonoBehaviour
         // newMonsterGO.transform.localScale = Vector3.one; // Ejemplo de escalado
 
         // Asignamos la animación de idle (si tu Animator por defecto no está ya en idle)
-        Animator anim = newMonsterGO.GetComponent<Animator>();
+        Animator anim = newMonsterGO.GetComponentInChildren<Animator>();
         if (anim != null)
         {
             // Si tienes una bool "IsAttacking", "IsDamaged", etc.,
@@ -84,6 +84,24 @@ public class MonsterSummon : MonoBehaviour
 
         return newMonsterGO;
     }
+
+    public void DespawnMonster(Monster monster)
+    {
+        if (monsterInstances.ContainsKey(monster))
+        {
+            GameObject go = monsterInstances[monster];
+            if (go != null)
+            {
+                // Lo destruye directamente.
+                // Si prefieres que el "cadáver" permanezca, podrías desactivarlo en vez de Destroy.
+                Destroy(go);
+            }
+
+            // Lo quitamos del diccionario para no duplicar
+            monsterInstances.Remove(monster);
+        }
+    }
+
 
     /// <summary>
     /// Inicia la animación de ataque en el Animator del monstruo indicado.
@@ -142,7 +160,7 @@ public class MonsterSummon : MonoBehaviour
         Animator anim = GetMonsterAnimator(monster);
         if (anim != null)
         {
-            anim.SetBool("IsDefeated", true);
+            anim.SetBool("IsDeffeated", true);
         }
     }
 
@@ -156,7 +174,7 @@ public class MonsterSummon : MonoBehaviour
             GameObject go = monsterInstances[monster];
             if (go != null)
             {
-                return go.GetComponent<Animator>();
+                return go.GetComponentInChildren<Animator>();
             }
         }
         return null;

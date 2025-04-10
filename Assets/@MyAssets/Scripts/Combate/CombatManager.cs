@@ -173,14 +173,41 @@ public class CombatManager : MonoBehaviour
         {
             Debug.Log(enemyCurrent.nombre + " ha sido derrotado.");
             yield return StartCoroutine(dialogManager.ShowDialog(enemyCurrent.nombre + " ha sido derrotado."));
-            Monster nextEnemy = GetNextAvailableEnemyMonster();
+            
+            // 1) Animación de derrotado (si la quieres reproducir aquí)
+            if (monsterSummon != null)
+            {
+                // Reproducimos la animación
+                monsterSummon.PlayDefeatedAnimation(enemyCurrent);
+                // Esperamos 1.5s (o el tiempo de la animación). Ajusta según necesites.
+                yield return new WaitForSeconds(1.5f);
 
+                // Luego quitamos el GameObject de la escena
+                monsterSummon.DespawnMonster(enemyCurrent);
+            }
+
+            Monster nextEnemy = GetNextAvailableEnemyMonster();
+            
             if (nextEnemy != null)
             {
                 enemyCurrent = nextEnemy;
                 Debug.Log("El enemigo envía a " + enemyCurrent.nombre);
                 yield return StartCoroutine(dialogManager.ShowDialog("El enemigo envía a " + enemyCurrent.nombre));
                 uiBattleManager.rivalMon.text = enemyCurrent.nombre;
+
+                // 3) Instanciar el nuevo en escena
+                if (monsterSummon != null)
+                {
+                    monsterSummon.SummonMonster(enemyCurrent, monsterSummon.enemySpawnPoint);
+                }
+            }
+
+            else
+            {
+                // No hay más monstruos enemigos => combate ganado para el jugador
+                Debug.Log("Todos los monstruos del enemigo han sido derrotados.");
+                yield return StartCoroutine(dialogManager.ShowDialog("¡Has ganado el combate!"));
+                // Aquí podrías hacer lógica de fin de combate
             }
         }
 
@@ -188,12 +215,29 @@ public class CombatManager : MonoBehaviour
         {
             Debug.Log(playerCurrent.nombre + " ha sido derrotado.");
             yield return StartCoroutine(dialogManager.ShowDialog(playerCurrent.nombre + " ha sido derrotado."));
+
+            if (monsterSummon != null)
+            {
+                monsterSummon.PlayDefeatedAnimation(playerCurrent);
+                yield return new WaitForSeconds(1.5f);
+                monsterSummon.DespawnMonster(playerCurrent);
+            }
+
             Monster nextPlayer = GetNextAvailablePlayerMonster();
+            
             if (nextPlayer != null)
             {
                 playerCurrent = nextPlayer;
                 Debug.Log("El jugador envía a " + playerCurrent.nombre);
                 yield return StartCoroutine(dialogManager.ShowDialog("El jugador envía a " + playerCurrent.nombre));
+
+
+
+                // Instanciar el nuevo
+                if (monsterSummon != null)
+                {
+                    monsterSummon.SummonMonster(playerCurrent, monsterSummon.playerSpawnPoint);
+                }
 
                 // Actualiza la UI para reflejar los ataques del nuevo monstruo
                 if (uiBattleManager != null && jsonLoader != null)
@@ -203,6 +247,14 @@ public class CombatManager : MonoBehaviour
                                                           enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
                     uiBattleManager.playerMon.text = playerCurrent.nombre;
                 }
+            }
+
+            else
+            {
+                // No hay más monstruos para el jugador => derrota
+                Debug.Log("Todos los monstruos del jugador han sido derrotados. El enemigo gana.");
+                yield return StartCoroutine(dialogManager.ShowDialog("¡Has perdido el combate!"));
+                // Lógica de fin de combate
             }
         }
 
@@ -275,8 +327,19 @@ public class CombatManager : MonoBehaviour
             return;
         }
 
+        if(monsterSummon!=null&&playerCurrent!=null)
+        {
+            monsterSummon.DespawnMonster(playerCurrent);
+        }
+
         // Cambia al monstruo seleccionado y actualiza la UI
         playerCurrent = selectedMonster;
+        
+        if(monsterSummon!=null)
+        {
+            monsterSummon.SummonMonster(playerCurrent, monsterSummon.playerSpawnPoint);
+        }
+        
         Debug.Log("El jugador ha cambiado a: " + playerCurrent.nombre);
         StartCoroutine(dialogManager.ShowDialog("El jugador ha cambiado a: " + playerCurrent.nombre));
         uiBattleManager.playerMon.text = playerCurrent.nombre;
