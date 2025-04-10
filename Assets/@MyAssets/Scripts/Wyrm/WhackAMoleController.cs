@@ -89,6 +89,7 @@ public class WhackAMoleController : MonoBehaviour
 
     private IEnumerator MoveVertically(GameObject obj, Vector3 startPos, Vector3 endPos, float duration)
     {
+        
         float elapsedTime = 0;
         while (elapsedTime < duration)
         {
@@ -98,6 +99,7 @@ public class WhackAMoleController : MonoBehaviour
             yield return null;
         }
         obj.transform.position = endPos;
+        wyrm.GetComponent<WyrmHealth>().anim.SetBool("IsDamaged", false);
     }
 
 
@@ -116,6 +118,7 @@ public class WhackAMoleController : MonoBehaviour
 
     private IEnumerator DamageReaction()
     {
+        //wyrm.GetComponent<WyrmHealth>().anim.SetBool("IsDamaged", true);
         wyrm.GetComponent<BoxCollider>().enabled = false;
 
         Vector3 shakePos = wyrm.transform.position + Vector3.up * 0.2f;

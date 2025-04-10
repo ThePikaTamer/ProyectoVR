@@ -402,6 +402,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4181061865760901298, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4860516701175470250, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.87
@@ -458,6 +462,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: WyrmHead
       objectReference: {fileID: 0}
+    - target: {fileID: 8024047005320023456, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8219568462383133712, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9010636513248995478, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -465,8 +477,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 9206215722372698878, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
-      insertIndex: -1
+    - targetCorrespondingSourceObject: {fileID: 4860516701175470250, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
+      insertIndex: 0
       addedObject: {fileID: 868532125}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
@@ -480,6 +492,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4860516701175470250, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
   m_PrefabInstance: {fileID: 107824094}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &107824097 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8219568462383133712, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
+  m_PrefabInstance: {fileID: 107824094}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107824095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5412b4b04c8be74baea4494f138cff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &127808057
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,11 +1162,32 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: -6447266317303757838, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   m_ButtonPressPoint: 0.5
---- !u!4 &323087235 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 9206215722372698878, guid: 7d0707c0924ac1542a371903ab340666, type: 3}
-  m_PrefabInstance: {fileID: 107824094}
+--- !u!1 &340446730 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7959468042766340703, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
+  m_PrefabInstance: {fileID: 1192277802}
   m_PrefabAsset: {fileID: 0}
+--- !u!65 &340446732
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340446730}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.03, y: 0.46, z: 0.49}
+  m_Center: {x: -0.44, y: 0, z: 0}
 --- !u!1 &361509809
 GameObject:
   m_ObjectHideFlags: 0
@@ -7566,7 +7610,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
@@ -7657,6 +7701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   force: 10
+  wyrmHealth: {fileID: 107824097}
 --- !u!4 &868532125 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
@@ -13087,7 +13132,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 323087235}
+    m_TransformParent: {fileID: 107824096}
     m_Modifications:
     - target: {fileID: -9115332991634618697, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_IsActive
@@ -13099,23 +13144,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.85546875
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
-      propertyPath: m_LocalScale.z
       value: 2.19
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2185977
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.11
+      value: 0.11000013
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.06
+      value: -20.101118
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.05
+      value: -0.22257489
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13149,6 +13194,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7959468042766340703, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
+      propertyPath: m_TagString
+      value: Wyrm
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       propertyPath: m_Name
       value: Wyrm_Anim_Final
@@ -13180,6 +13229,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 868532126}
+    - targetCorrespondingSourceObject: {fileID: -7959468042766340703, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 340446732}
   m_SourcePrefab: {fileID: 100100000, guid: 2ce632681c0ee5649999a89d40c4983f, type: 3}
 --- !u!1 &1393059117
 GameObject:

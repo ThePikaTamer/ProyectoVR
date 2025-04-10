@@ -8,12 +8,14 @@ public class WyrmHealth : MonoBehaviour
     public float currentHealth;
 
     private WhackAMoleController controller;
+    public Animator anim;
 
     // Start is called before the first frame update
     void Start()
     {
         currentHealth = maxHealth;
         controller = GameObject.FindGameObjectWithTag("Controller").GetComponent<WhackAMoleController>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -29,12 +31,14 @@ public class WyrmHealth : MonoBehaviour
         controller.healthBar.value = currentHealth;
         if (currentHealth > 0)
         {
+            anim.SetBool("IsDamaged", true);
             controller.OnDamageReceived();
         }
 
         if (currentHealth<=0)
         {
             currentHealth = 0;
+            anim.SetBool("IsDeffeated", true);
             controller.winCondition();
         }
     }

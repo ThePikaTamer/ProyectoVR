@@ -5,11 +5,12 @@ using UnityEngine;
 public class Hammer : MonoBehaviour
 {
     public float force;
+    public WyrmHealth wyrmHealth;
     
     // Start is called before the first frame update
     void Start()
     {
-        
+        //wyrmHealth=
     }
 
     // Update is called once per frame
@@ -29,7 +30,8 @@ public class Hammer : MonoBehaviour
     {
         if (other.CompareTag("Wyrm"))
         {
-            other.GetComponent<WyrmHealth>().takeDamage(force);
+            //other.GetComponent<WyrmHealth>().takeDamage(force);
+            wyrmHealth.takeDamage(force);
         }
     }
 }
