@@ -2295,6 +2295,7 @@ MonoBehaviour:
   enemyMonsters: []
   uiBattleManager: {fileID: 507530785}
   monsterSummon: {fileID: 507530787}
+  enemyIndices: 0100000002000000
 --- !u!114 &507530784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12338,7 +12339,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2, y: -139.99998}
+  m_AnchoredPosition: {x: -2, y: -140}
   m_SizeDelta: {x: 0, y: 0.0000076293945}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2067307061

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static GameManager Instance { get; private set; }
 
     public bool LevelSlimeCompleted = false;
     public bool LevelFuegoFatuoCompleted = false;
@@ -15,6 +15,13 @@ public class GameManager : MonoBehaviour
     //
     public bool Battle1Completed = false;
     public bool Battle2Completed = false;
+    //
+
+    // Lista “caja” de todos los monstruos capturados
+    public List<int> playerBox = new List<int>();
+
+    // Lista de monstruos elegidos para el siguiente combate
+    public List<int> selectedForBattle = new List<int>();
 
     private void Awake()
     {
@@ -26,27 +33,20 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            // Si ya existe otro, destruimos este para evitar duplicados
             Destroy(gameObject);
         }
     }
 
-    // Start is called before the first frame update
-    void Start()
+    // Llamar tras superar el minijuego:
+    public void AddMonsterToBox(int monIndex)
     {
-        
+        // Asegúrate de inicializar el monstruo
+        playerBox.Add(monIndex);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
 
     public void LoadLoby()
     {
-        SceneManager.LoadScene(0);//0
+        SceneManager.LoadScene(0);
     }
 
     public void LoadSlimeGame()

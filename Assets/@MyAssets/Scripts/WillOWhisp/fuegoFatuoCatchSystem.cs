@@ -33,6 +33,7 @@ public class fuegoFatuoCatchSystem : MonoBehaviour
             move.enabled = false;
 
             GameManager.Instance.LevelFuegoFatuoCompleted = true;
+            GameManager.Instance.AddMonsterToBox(1);
             Invoke(nameof(returnToMain), 5f);
         }
     }

@@ -22,6 +22,11 @@ public class CombatManager : MonoBehaviour
 
     public MonsterSummon monsterSummon;
 
+    //Para el rival
+    [Header("Índices de monstruos")]
+    [Tooltip("Cada número es la posición en monsterList.monstruos")]
+    [SerializeField] private List<int> enemyIndices;
+
     void Awake()
     {
         // Suscribirse al evento de finalización de carga
@@ -45,15 +50,41 @@ public class CombatManager : MonoBehaviour
         }
 
         // Configuración de los monstruos: ejemplo de asignación
-        playerMonsters = new List<Monster>();
-        enemyMonsters = new List<Monster>();
+        /*playerMonsters = new List<Monster>();
 
         playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
-        // Puedes añadir más monstruos según necesites
-        playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);
+        playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);*/
 
+        // Ahora: carga los monstruos que el jugador seleccionó
+        playerMonsters = new List<Monster>();
+        foreach (int idx in GameManager.Instance.selectedForBattle)
+        {
+            if (idx >= 0 && idx < jsonLoader.monsterList.monstruos.Count)
+                playerMonsters.Add(jsonLoader.monsterList.monstruos[idx]);
+            else
+                Debug.LogWarning($"[CombatManager] Índice de monstruo inválido: {idx}");
+        }
+
+        // Fallback si no hubiera ninguno seleccionado
+        if (playerMonsters.Count == 0)
+        {
+            Debug.LogWarning("No hay monstruos seleccionados; usando el primero por defecto.");
+            playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
+        }
+
+
+        /*enemyMonsters = new List<Monster>();
         enemyMonsters.Add(jsonLoader.monsterList.monstruos[1]);
-        enemyMonsters.Add(jsonLoader.monsterList.monstruos[2]);
+        enemyMonsters.Add(jsonLoader.monsterList.monstruos[2]);*/
+        enemyMonsters = new List<Monster>();
+        for (int i = 0; i < enemyIndices.Count; i++)
+        {
+            int idx = enemyIndices[i];
+            if (idx >= 0 && idx < jsonLoader.monsterList.monstruos.Count)
+                enemyMonsters.Add(jsonLoader.monsterList.monstruos[idx]);
+            else
+                Debug.LogWarning($"Índice inválido: {idx}");
+        }
 
         playerCurrent = playerMonsters[0];
         enemyCurrent = enemyMonsters[0];

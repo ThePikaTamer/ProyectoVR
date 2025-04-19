@@ -64,8 +64,9 @@ public class SlimeRecruit : MonoBehaviour
         if (currentLife >= maxLife)
         {
             catchActive.SetActive(true);
-            //GameManager.Instance.LevelSlimeCompleted = true;
-            //Invoke(nameof(returnToMain), 5f);
+            GameManager.Instance.LevelSlimeCompleted = true;
+            GameManager.Instance.AddMonsterToBox(0);
+            Invoke(nameof(returnToMain), 5f);
         }
     }
 

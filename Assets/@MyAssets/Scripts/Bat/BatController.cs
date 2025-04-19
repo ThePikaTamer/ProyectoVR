@@ -86,6 +86,7 @@ public class BatController : MonoBehaviour
         {
             print("Meta");
             GameManager.Instance.LevelMurcielagoCompleted = true;
+            GameManager.Instance.AddMonsterToBox(3);
             Invoke(nameof(returnToMain), 5f);
         }
     }

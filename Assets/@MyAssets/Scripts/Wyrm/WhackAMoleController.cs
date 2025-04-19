@@ -144,6 +144,7 @@ public class WhackAMoleController : MonoBehaviour
         StopAllCoroutines(); // Detener todos los coroutines para que el wyrm no se mueva más
 
         GameManager.Instance.LevelWyrmCompleted = true;
+        GameManager.Instance.AddMonsterToBox(4);
         Invoke(nameof(returnToMain), 5f);
     }
 
