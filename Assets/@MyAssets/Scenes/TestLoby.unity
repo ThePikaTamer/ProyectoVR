@@ -804,6 +804,8 @@ MonoBehaviour:
   playerMonsters: []
   enemyMonsters: []
   uiBattleManager: {fileID: 507530785}
+  monsterSummon: {fileID: 0}
+  enemyIndices: 
 --- !u!114 &507530784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6618,6 +6620,8 @@ MonoBehaviour:
   LevelWyrmCompleted: 0
   Battle1Completed: 0
   Battle2Completed: 0
+  playerBox: 
+  selectedForBattle: 
 --- !u!1 &1353496061
 GameObject:
   m_ObjectHideFlags: 0
@@ -6651,6 +6655,8 @@ MonoBehaviour:
   btnNivelMurcielago: {fileID: 866957988}
   btnBattle1: {fileID: 654230349}
   btnNivelWyrm: {fileID: 1586260158}
+  btnNivelKamaitachi: {fileID: 0}
+  btnBattle2: {fileID: 0}
 --- !u!4 &1353496063
 Transform:
   m_ObjectHideFlags: 0

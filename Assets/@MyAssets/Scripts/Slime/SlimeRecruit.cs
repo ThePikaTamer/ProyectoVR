@@ -8,6 +8,7 @@ public class SlimeRecruit : MonoBehaviour
     private float maxLife;
 
     private bool isAddingWater = false; // Para controlar cuándo se invoca addWater
+    private bool hasTriggeredCapture = false;
 
     private CatchMonster isCatchable;
     public GameObject catchActive;
@@ -61,8 +62,9 @@ public class SlimeRecruit : MonoBehaviour
         }
 
         // Lógica para activar el catchActive y otros eventos de nivel completado
-        if (currentLife >= maxLife)
+        if (currentLife >= maxLife && !hasTriggeredCapture)
         {
+            hasTriggeredCapture = true; //así se hace una sola vez
             catchActive.SetActive(true);
             GameManager.Instance.LevelSlimeCompleted = true;
             GameManager.Instance.AddMonsterToBox(0);
