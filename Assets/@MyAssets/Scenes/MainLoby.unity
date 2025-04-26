@@ -8788,7 +8788,7 @@ MonoBehaviour:
   LevelWyrmCompleted: 0
   Battle1Completed: 0
   Battle2Completed: 0
-  playerBox: 00000000020000000300000004000000
+  playerBox: 
   selectedForBattle: 
 --- !u!1 &1390217091
 GameObject:
