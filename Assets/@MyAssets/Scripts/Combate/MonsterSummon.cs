@@ -50,38 +50,38 @@ public class MonsterSummon : MonoBehaviour
         }
 
         // Hallamos el índice de este monstruo en la lista principal (según el orden en monstruos.json)
-        int monsterIndex = jsonLoader.monsterList.monstruos.IndexOf(monster);
+        int monsterIndex = jsonLoader.monsterList.monstruos
+            .FindIndex(m => m.nombre == monster.nombre);
+
         if (monsterIndex == -1)
         {
-            Debug.LogError("El monstruo " + monster.nombre + " no se encuentra en monsterList.");
+            Debug.LogError($"El monstruo {monster.nombre} no se encuentra en monsterList.");
             return null;
         }
 
         if (monsterIndex < 0 || monsterIndex >= monsterPrefabs.Count)
         {
-            Debug.LogError("No hay prefab configurado para el índice " + monsterIndex +
-                           ". Asegúrate de que la lista monsterPrefabs coincide en tamaño/orden.");
+            Debug.LogError($"No hay prefab configurado para el índice {monsterIndex}.");
             return null;
         }
 
         // Instanciamos el prefab en la posición y rotación del spawnPoint
-        GameObject newMonsterGO = Instantiate(monsterPrefabs[monsterIndex], spawnPoint.position, spawnPoint.rotation);
+        GameObject newMonsterGO = Instantiate(
+            monsterPrefabs[monsterIndex],
+            spawnPoint.position,
+            spawnPoint.rotation
+        );
 
-        // Si quieres, puedes ajustar escala o rotación extra aquí si es necesario
-        // newMonsterGO.transform.localScale = Vector3.one; // Ejemplo de escalado
 
         // Asignamos la animación de idle (si tu Animator por defecto no está ya en idle)
         Animator anim = newMonsterGO.GetComponentInChildren<Animator>();
         if (anim != null)
         {
-            // Si tienes una bool "IsAttacking", "IsDamaged", etc.,
-            // quizás tengas una para "IsIdle" o, si la animación de Idle es la default, ni hace falta.
-            // anim.SetBool("IsIdle", true); // Opcional, depende de cómo esté montado tu Animator
+            // anim.SetBool("IsIdle", true); // si lo necesitas
         }
 
         // Guardamos en el diccionario para luego poder acceder
         monsterInstances[monster] = newMonsterGO;
-
         return newMonsterGO;
     }
 
@@ -113,6 +113,7 @@ public class MonsterSummon : MonoBehaviour
         {
             // Activamos la bool "IsAttacking"
             anim.SetBool("IsAttacking", true);
+            Debug.Log(monster.nombre+" está atacando (Anim).");
         }
     }
 
@@ -125,6 +126,7 @@ public class MonsterSummon : MonoBehaviour
         if (anim != null)
         {
             anim.SetBool("IsAttacking", false);
+            Debug.Log(monster.nombre + " detiene (Anim) atacking");
         }
     }
 
@@ -137,6 +139,7 @@ public class MonsterSummon : MonoBehaviour
         if (anim != null)
         {
             anim.SetBool("IsDamaged", true);
+            Debug.Log(monster.nombre + " está herido (Anim).");
         }
     }
 
@@ -149,6 +152,7 @@ public class MonsterSummon : MonoBehaviour
         if (anim != null)
         {
             anim.SetBool("IsDamaged", false);
+            Debug.Log(monster.nombre + " detiene (Anim) damaged");
         }
     }
 
@@ -167,7 +171,7 @@ public class MonsterSummon : MonoBehaviour
     /// <summary>
     /// Devuelve el Animator correspondiente a un Monster.
     /// </summary>
-    private Animator GetMonsterAnimator(Monster monster)
+    public Animator GetMonsterAnimator(Monster monster)
     {
         if (monsterInstances.ContainsKey(monster))
         {

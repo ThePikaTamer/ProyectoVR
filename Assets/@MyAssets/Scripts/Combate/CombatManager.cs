@@ -29,6 +29,8 @@ public class CombatManager : MonoBehaviour
 
     void Awake()
     {
+        AttackExecutor.monsterSummon = monsterSummon;
+
         // Suscribirse al evento de finalización de carga
         if (jsonLoader != null)
         {
@@ -60,7 +62,7 @@ public class CombatManager : MonoBehaviour
         foreach (int idx in GameManager.Instance.selectedForBattle)
         {
             if (idx >= 0 && idx < jsonLoader.monsterList.monstruos.Count)
-                playerMonsters.Add(jsonLoader.monsterList.monstruos[idx]);
+                playerMonsters.Add(jsonLoader.monsterList.monstruos[idx].Clone());
             else
                 Debug.LogWarning($"[CombatManager] Índice de monstruo inválido: {idx}");
         }
@@ -69,7 +71,7 @@ public class CombatManager : MonoBehaviour
         if (playerMonsters.Count == 0)
         {
             Debug.LogWarning("No hay monstruos seleccionados; usando el primero por defecto.");
-            playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
+            playerMonsters.Add(jsonLoader.monsterList.monstruos[0].Clone());
         }
 
 
@@ -81,7 +83,7 @@ public class CombatManager : MonoBehaviour
         {
             int idx = enemyIndices[i];
             if (idx >= 0 && idx < jsonLoader.monsterList.monstruos.Count)
-                enemyMonsters.Add(jsonLoader.monsterList.monstruos[idx]);
+                enemyMonsters.Add(jsonLoader.monsterList.monstruos[idx].Clone());
             else
                 Debug.LogWarning($"Índice inválido: {idx}");
         }

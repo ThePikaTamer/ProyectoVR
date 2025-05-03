@@ -21,27 +21,22 @@ public class AttackList
 public class AttackExecutor
 {
     public static ElementosData elementosData;
-
-    // NUEVO: referencia estática a MonsterSummon para llamar a las animaciones
     public static MonsterSummon monsterSummon;
 
 
     public static IEnumerator ExecuteAttack(Monster atacante, Monster defensor, Attack attack, DialogManager dialogManager)
     {
-        // ==============================
-        // 1) Activar animación de ataque
-        // ==============================
+        // 1) Animación de ataque
         if (monsterSummon != null)
         {
+            Debug.Log($"[AttackExecutor] PlayAttackAnimation({atacante.nombre})");
             monsterSummon.PlayAttackAnimation(atacante);
         }
-        // Esperamos un tiempo (aprox. la duración de la animación de ataque)
-        // Ajusta este valor según tus clips de animación
+        // Esperamos la duración aproximada de tu clip de ataque
         yield return new WaitForSeconds(1.0f);
 
         // =====================================
         // 2) Cálculo de efectividad y daño
-        // =====================================
         float efectividad = 1f;
         string attackElement = attack.elemento;
 
@@ -78,11 +73,11 @@ public class AttackExecutor
         // Mostrar mensaje de efectividad si aplica
         if (efectividad == 2f)
         {
-            yield return dialogManager.ShowDialog("Es super efectivo.");
+            yield return dialogManager.ShowDialog("¡Es super efectivo!");
         }
         else if (efectividad == 0.5f)
         {
-            yield return dialogManager.ShowDialog("Es poco efectivo.");
+            yield return dialogManager.ShowDialog("Es poco efectivo...");
         }
 
         // ================================
@@ -90,32 +85,29 @@ public class AttackExecutor
         // ================================
         if (monsterSummon != null)
         {
+            Debug.Log($"[AttackExecutor] PlayDamagedAnimation({defensor.nombre})");
             monsterSummon.PlayDamagedAnimation(defensor);
         }
+        yield return new WaitForSeconds(1.0f);
 
-        // Esperamos un poquito, simulando la animación de "daño"
-        yield return new WaitForSeconds(0.5f);
-
-        // Aplicamos daño
+        // 4) Aplicar daño
         defensor.RecibirDaño(finalDamage);
 
 
-        // ================================
-        // 4) Apagar animaciones de ataque/daño
-        // ================================
+        // 5) Detener animaciones de ataque y daño
         if (monsterSummon != null)
         {
+            Debug.Log($"[AttackExecutor] StopAttackAnimation({atacante.nombre})");
             monsterSummon.StopAttackAnimation(atacante);
+            Debug.Log($"[AttackExecutor] StopDamagedAnimation({defensor.nombre})");
             monsterSummon.StopDamagedAnimation(defensor);
         }
 
-        // ====================================
-        // 5) Si el defensor se quedó sin vida
-        // ====================================
+        // 6) Si quedó derrotado, animación de derrota
         if (defensor.IsDefeated() && monsterSummon != null)
         {
+            Debug.Log($"[AttackExecutor] PlayDefeatedAnimation({defensor.nombre})");
             monsterSummon.PlayDefeatedAnimation(defensor);
-            // Esperamos la animación de "derrotado"
             yield return new WaitForSeconds(1.0f);
         }
 
