@@ -8781,14 +8781,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7153f13f3ac81b4495ef90aa2db7b61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LevelSlimeCompleted: 0
-  LevelFuegoFatuoCompleted: 0
-  LevelMurcielagoCompleted: 0
+  LevelSlimeCompleted: 1
+  LevelFuegoFatuoCompleted: 1
+  LevelMurcielagoCompleted: 1
   LevelKamaitachiCompleted: 0
   LevelWyrmCompleted: 0
   Battle1Completed: 0
   Battle2Completed: 0
-  playerBox: 
+  playerBox: 000000000100000003000000
   selectedForBattle: 
 --- !u!1 &1390217091
 GameObject:
