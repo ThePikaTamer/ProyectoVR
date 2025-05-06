@@ -2712,7 +2712,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 1.61}
-  m_SizeDelta: {x: 312.235, y: 0}
+  m_SizeDelta: {x: 312.235, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &836820860
 MonoBehaviour:
@@ -11831,7 +11831,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1943716327
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13006,7 +13006,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: baf7b970aae4fcc43a088f17f33d090a, type: 2}
+  - {fileID: 2100000, guid: c0a0ac56797b8934db407c54b848cb5c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

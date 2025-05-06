@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3130021558226172158}
   m_Layer: 0
-  m_Name: "Fuego f\xE1tuo"
+  m_Name: Fuego fatuo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

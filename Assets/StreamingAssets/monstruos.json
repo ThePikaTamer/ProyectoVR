@@ -12,7 +12,7 @@
             "ataques": ["placaje", "escupitajo", "aquagolpe"]
         },
         {
-            "nombre": "Fuego Fátuo",
+            "nombre": "Fuego Fatuo",
             "puntosSalud": 150,
             "ataque": 5,
             "magia": 25,
