@@ -23,6 +23,9 @@ public class GameManager : MonoBehaviour
     // Lista de monstruos elegidos para el siguiente combate
     public List<int> selectedForBattle = new List<int>();
 
+    [Header("Sprites de monstruos (igual orden que monsterList.monstruos)")]
+    public List<Sprite> monsterSprites;
+
     private void Awake()
     {
         // Patrón Singleton: si no existe GameManager, este pasa a ser el principal.
