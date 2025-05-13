@@ -6,10 +6,7 @@ using TMPro;
 
 public class DialogManager : MonoBehaviour
 {
-    // Referencia al TextMeshProUGUI donde se mostrará el diálogo.
     public TextMeshProUGUI dialogText;
-
-    // Referencia al panel de la UI con los botones que se quiere desactivar mientras se muestra el diálogo.
     public GameObject actionPanel;
 
     // Velocidad con la que se "escribe" el texto y el tiempo de espera tras completarlo.

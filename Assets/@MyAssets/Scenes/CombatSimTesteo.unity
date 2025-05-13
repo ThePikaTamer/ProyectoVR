@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.21108171, g: 0.05813721, b: 0.036018983, a: 1}
+  m_IndirectSpecularColor: {r: 0.17434356, g: 0.046658583, b: 0.029848186, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2377,7 +2377,7 @@ MonoBehaviour:
   enemyMonsters: []
   uiBattleManager: {fileID: 507530785}
   monsterSummon: {fileID: 507530787}
-  enemyIndices: 0100000002000000
+  enemyIndices: 0200000001000000
 --- !u!114 &507530784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8450,7 +8450,8 @@ MonoBehaviour:
   Battle1Completed: 0
   Battle2Completed: 0
   playerBox: 00000000
-  selectedForBattle: 000000000100000003000000
+  selectedForBattle: 020000000100000003000000
+  monsterSprites: []
 --- !u!4 &1105185699
 Transform:
   m_ObjectHideFlags: 0
@@ -17738,7 +17739,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2, y: -140.00003}
+  m_AnchoredPosition: {x: -2, y: -140.00006}
   m_SizeDelta: {x: 0, y: 0.0000076293945}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2067307061

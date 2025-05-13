@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "scene": "MainLoby",
+      "sentences": [
+        "Te doy la bienvenida al loby principal.",
+        "Usa el grimorio para elegir el mundo al que quieras transportarte.",
+        "A medida que avances podrás ir a más mundos."
+      ]
+    },
+    {
+      "scene": "TestLoby",
+      "sentences": [
+        "Te doy la bienvenida al loby principal.",
+        "Usa el grimorio para elegir el mundo al que quieras transportarte.",
+        "A medida que avances podrás ir a más mundos."
+      ]
+    },
+    {
+      "scene": "slime",
+      "sentences": [
+        "Este es el minijuego del slime.",
+        "Dale agua."
+      ]
+    },
+    {
+      "scene": "combate",
+      "sentences": [
+        "Has entrado en combate.",
+        "Selecciona tu ataque desde el panel de acciones."
+      ]
+    }
+  ]
+}
