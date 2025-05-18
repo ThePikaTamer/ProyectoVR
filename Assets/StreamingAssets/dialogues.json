@@ -3,31 +3,77 @@
     {
       "scene": "MainLoby",
       "sentences": [
-        "Te doy la bienvenida al loby principal.",
+        "Te doy la bienvenida al lobby principal.",
         "Usa el grimorio para elegir el mundo al que quieras transportarte.",
-        "A medida que avances podr�s ir a m�s mundos."
+        "A medida que avances podrás ir a más mundos."
       ]
     },
     {
       "scene": "TestLoby",
       "sentences": [
-        "Te doy la bienvenida al loby principal.",
+        "Te doy la bienvenida al lobby principal.",
         "Usa el grimorio para elegir el mundo al que quieras transportarte.",
-        "A medida que avances podr�s ir a m�s mundos."
+        "A medida que avances podrás ir a más mundos."
       ]
     },
     {
-      "scene": "slime",
+      "scene": "SlimeScene",
       "sentences": [
-        "Este es el minijuego del slime.",
-        "Dale agua."
+        "Parece que el slime se encuentra debilitado.",
+        "Los slimes son seres acuáticos por lo que si le das agua se recuperará.",
+        "Usa este cubo para darle el agua que necesita."
       ]
     },
     {
-      "scene": "combate",
+      "scene": "WillOWhispScene_v2",
+      "sentences": [
+        "En los cementerios de este mundo puedes encontrar fuegos fatuos.",
+        "Son seres de fuego que siempre merodean estos lugares.",
+        "Al ser llamas puedes atraparlas en una vela.",
+        "Usa la que te he dado y ¡suerte! Suelen moverse mucho."
+      ]
+    },
+    {
+      "scene": "BatScene",
+      "sentences": [
+        "Parece que hemos acabado en una cueva, aquí deberías encontrar el murciélago, brr.",
+        "Son seres de oscuridad por lo que no soportan la luz del sol.",
+        "Usa esta linterna para sacarlo de la cueva y así que se debilitará.",
+        "Mi luz no sirve contra la criatura."
+      ]
+    },
+    {
+      "scene": "WyrmScene",
+      "sentences": [
+        "Oh no.",
+        "Los Wyrms son dragones de tierra muy peligrosos.",
+        "Parece que el que te has encontrado es joven así que no te atacará.",
+        "Usa este martillo para dañarlo y así derrotarlo.",
+        "Te he dado una brújula que muestra su localización aproximada."
+      ]
+    },
+    {
+      "scene": "KamaitachiScene",
+      "sentences": [
+        "No deberías estar aquí.",
+        "Cierra el juego y abre de nuevo."
+      ]
+    },
+    {
+      "scene": "CombatSim",
       "sentences": [
         "Has entrado en combate.",
-        "Selecciona tu ataque desde el panel de acciones."
+        "Selecciona tu acción desde la tableta que tienes al lado.",
+        "Ganarás si derrotas a todos los monstruos de tu contrincante.",
+        "¡Buena suerte en el combate!"
+      ]
+    },
+    {
+      "scene": "CombatSimTesteo",
+      "sentences": [
+        "Has entrado en combate.",
+        "Selecciona tu acción desde la tableta que tienes al lado.",
+        "¡Buena suerte en el combate!"
       ]
     }
   ]
