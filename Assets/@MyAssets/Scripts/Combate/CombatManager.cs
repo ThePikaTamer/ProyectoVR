@@ -443,10 +443,21 @@ public class CombatManager : MonoBehaviour
         if (playerAllDefeated)
         {
             Debug.Log("Todos los monstruos del jugador han sido derrotados. El enemigo gana.");
+
+            Invoke(nameof(returnToMain), 6f);
         }
         else if (enemyAllDefeated)
         {
             Debug.Log("Todos los monstruos del enemigo han sido derrotados. El jugador gana.");
+
+            GameManager.Instance.Battle1Completed = true;
+            Invoke(nameof(returnToMain), 6f);
+        }
+
+
+        void returnToMain()
+        {
+            GameManager.Instance.LoadLoby();
         }
     }
 }

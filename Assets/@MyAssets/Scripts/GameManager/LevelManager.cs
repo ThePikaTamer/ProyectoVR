@@ -20,8 +20,8 @@ public class LevelManager : MonoBehaviour
         btnNivelFuegoFatuo.interactable = GameManager.Instance.LevelSlimeCompleted;
         btnNivelMurcielago.interactable = GameManager.Instance.LevelSlimeCompleted;
         btnBattle1.interactable = GameManager.Instance.LevelFuegoFatuoCompleted && GameManager.Instance.LevelMurcielagoCompleted;
-        btnNivelKamaitachi.interactable = GameManager.Instance.Battle1Completed;
-        btnNivelWyrm.interactable = GameManager.Instance.LevelKamaitachiCompleted;
+        //btnNivelKamaitachi.interactable = GameManager.Instance.Battle1Completed;
+        btnNivelWyrm.interactable = GameManager.Instance.Battle1Completed;
         btnBattle2.interactable = GameManager.Instance.LevelWyrmCompleted;
     }
 

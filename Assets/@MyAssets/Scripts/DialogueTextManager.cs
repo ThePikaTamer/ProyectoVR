@@ -81,6 +81,7 @@ public class DialogueTextManager : MonoBehaviour
         {
             ShowSentence();
         }
+
         else
         {
             // Fin de todas las frases: mostrar prompt de repetición
