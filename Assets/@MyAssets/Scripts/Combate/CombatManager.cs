@@ -454,10 +454,10 @@ public class CombatManager : MonoBehaviour
             Invoke(nameof(returnToMain), 6f);
         }
 
+    }
 
-        void returnToMain()
-        {
-            GameManager.Instance.LoadLoby();
-        }
+    void returnToMain()
+    {
+        GameManager.Instance.LoadLoby();
     }
 }
