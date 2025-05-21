@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEngine;
+using UnityEngine.Networking;
 using System.IO;
 
 [Serializable]
@@ -23,22 +24,33 @@ public class DialogueLoader : MonoBehaviour
 
     void Awake()
     {
-        LoadDialogues();
+        StartCoroutine(LoadDialogues());
     }
 
-    public static void LoadDialogues()
+    IEnumerator LoadDialogues()
     {
-        if (Dialogues != null) return;  // ya cargado
-        string path = Path.Combine(Application.streamingAssetsPath, "dialogues.json");
-        if (!File.Exists(path))
-        {
-            Debug.LogError($"[DialogueLoader] No encuentro dialogues.json en: {path}");
-            Dialogues = new Dictionary<string, string[]>();
-            return;
-        }
+        if (Dialogues != null) yield break;
 
-        string json = File.ReadAllText(path);
-        DialogueData data = JsonUtility.FromJson<DialogueData>(json);
+        string filePath = Path.Combine(Application.streamingAssetsPath, "dialogues.json");
+        string json;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            UnityWebRequest www = UnityWebRequest.Get(filePath);
+            yield return www.SendWebRequest();
+            if (www.result != UnityWebRequest.Result.Success) {
+                Debug.LogError($"[DialogueLoader] Error cargando {filePath}: {www.error}");
+                json = "{}";
+            } else json = www.downloadHandler.text;
+#else
+        if (!File.Exists(filePath))
+        {
+            Debug.LogError($"[DialogueLoader] No existe {filePath}");
+            json = "{}";
+        }
+        else json = File.ReadAllText(filePath);
+#endif
+
+        var data = JsonUtility.FromJson<DialogueData>(json);
         Dialogues = new Dictionary<string, string[]>();
         foreach (var item in data.items)
         {
@@ -46,6 +58,6 @@ public class DialogueLoader : MonoBehaviour
             Dialogues[item.scene.ToLower()] = item.sentences;
         }
 
-        Debug.Log($"[DialogueLoader] Cargados {Dialogues.Count} diálogos.");
+        Debug.Log($"[DialogueLoader] Cargados {Dialogues.Count} diálogos desde StreamingAssets");
     }
 }

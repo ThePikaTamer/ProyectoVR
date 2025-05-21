@@ -2453,7 +2453,7 @@ MonoBehaviour:
   enemyMonsters: []
   uiBattleManager: {fileID: 507530785}
   monsterSummon: {fileID: 507530787}
-  enemyIndices: 0200000001000000
+  enemyIndices: 0000000002000000
 --- !u!114 &507530784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8526,7 +8526,7 @@ MonoBehaviour:
   Battle1Completed: 0
   Battle2Completed: 0
   playerBox: 00000000
-  selectedForBattle: 020000000100000003000000
+  selectedForBattle: 010000000200000003000000
   monsterSprites: []
 --- !u!4 &1105185699
 Transform:

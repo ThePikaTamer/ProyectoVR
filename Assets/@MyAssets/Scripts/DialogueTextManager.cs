@@ -26,7 +26,11 @@ public class DialogueTextManager : MonoBehaviour
     void Start()
     {
         // 1) Forzamos la carga
-        DialogueLoader.LoadDialogues();
+        if (DialogueLoader.Dialogues == null)
+        {
+            Debug.LogError("[DialogueManager] ¡Los diálogos no han cargado!");
+            return;
+        }
 
         // 2) Luego buscamos la escena actual
         string sceneKey = SceneManager.GetActiveScene().name.ToLower();
