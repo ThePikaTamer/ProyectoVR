@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.13040014, g: 0.096015215, b: 0.06181486, a: 1}
+  m_IndirectSpecularColor: {r: 0.13079856, g: 0.096528664, b: 0.06235768, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -15107,6 +15107,7 @@ GameObject:
   - component: {fileID: 1390217093}
   - component: {fileID: 1390217097}
   - component: {fileID: 1390217096}
+  - component: {fileID: 1390217098}
   m_Layer: 0
   m_Name: Vela
   m_TagString: Player
@@ -15384,6 +15385,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1390217098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390217091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a065ba07d71cb54b8ac6c1e583acb5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  referencePoint: {fileID: 2000520219}
+  respawnTime: 7
+  distanceThreshold: 0.5
 --- !u!1001 &1400181264
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18273,6 +18289,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1988196042}
   m_CullTransparentMesh: 1
+--- !u!1 &2000520218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2000520219}
+  m_Layer: 0
+  m_Name: ObjectSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2000520219
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000520218}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.11471693, z: 0, w: 0.99339825}
+  m_LocalPosition: {x: 0.1590728, y: -1.45, z: 0.89994234}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2134247980}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2027271420
 GameObject:
   m_ObjectHideFlags: 0
@@ -18704,6 +18751,7 @@ Transform:
   m_Children:
   - {fileID: 389764592}
   - {fileID: 1767196739}
+  - {fileID: 2000520219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 13.175, z: 0}
 --- !u!1 &2139624168

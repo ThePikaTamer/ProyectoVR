@@ -3109,6 +3109,37 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e0eb9813a02db54488a5a3c5fc10cb34, type: 3}
   m_PrefabInstance: {fileID: 1127376490}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &892199830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 892199831}
+  m_Layer: 0
+  m_Name: ObjectSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &892199831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892199830}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.1988945, y: 0.6904564, z: 0.39561465}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1508014136}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &927355883
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15161,6 +15192,7 @@ GameObject:
   - component: {fileID: 1390217093}
   - component: {fileID: 1390217097}
   - component: {fileID: 1390217096}
+  - component: {fileID: 1390217098}
   m_Layer: 0
   m_Name: Lantern
   m_TagString: Bucket
@@ -15439,6 +15471,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &1390217098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390217091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a065ba07d71cb54b8ac6c1e583acb5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  referencePoint: {fileID: 892199831}
+  respawnTime: 7
+  distanceThreshold: 0.5
 --- !u!1 &1401688201 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d5dd125cef42c4f42911cd1cd987abbd, type: 3}
@@ -16306,6 +16353,7 @@ Transform:
   m_Children:
   - {fileID: 1083363069}
   - {fileID: 768641375}
+  - {fileID: 892199831}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -0.14, z: 0}
 --- !u!1 &1544262648
