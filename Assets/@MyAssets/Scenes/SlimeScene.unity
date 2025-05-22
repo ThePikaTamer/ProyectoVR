@@ -22712,7 +22712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   referencePoint: {fileID: 63353942}
-  respawnTime: 15
+  respawnTime: 7
   distanceThreshold: 0.5
 --- !u!1 &1407143910
 GameObject:

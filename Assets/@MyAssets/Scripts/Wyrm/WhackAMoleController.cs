@@ -9,6 +9,7 @@ public class WhackAMoleController : MonoBehaviour
 
     public Transform[] positions; // Puntos posibles de aparición
     public GameObject wyrm; // El objeto del topo
+    public GameObject wyrmCollision; // Cabeza de colisión
 
     public Slider healthBar; // Barra de vida
 
@@ -69,22 +70,22 @@ public class WhackAMoleController : MonoBehaviour
         Vector3 originalPos = wyrm.transform.position;
         Vector3 targetPos = originalPos + Vector3.up * height; // Ajusta la altura de la subida
 
-        wyrm.GetComponent<BoxCollider>().enabled = false;
+        wyrmCollision.GetComponent<BoxCollider>().enabled = false;
 
         // Animación de subida (aparición)
         yield return StartCoroutine(MoveVertically(wyrm, originalPos, targetPos, animationDuration));
 
-        wyrm.GetComponent<BoxCollider>().enabled = true;
+        wyrmCollision.GetComponent<BoxCollider>().enabled = true;
 
         // Mantener visible por un tiempo Y
         yield return new WaitForSeconds(stayVisibleTime);
 
-        wyrm.GetComponent<BoxCollider>().enabled = false;
+        wyrmCollision.GetComponent<BoxCollider>().enabled = false;
 
         // Animación de bajada (desaparición)
         yield return StartCoroutine(MoveVertically(wyrm, targetPos, originalPos, animationDuration));
 
-        wyrm.GetComponent<BoxCollider>().enabled = true;
+        wyrmCollision.GetComponent<BoxCollider>().enabled = true;
     }
 
     private IEnumerator MoveVertically(GameObject obj, Vector3 startPos, Vector3 endPos, float duration)
@@ -119,7 +120,7 @@ public class WhackAMoleController : MonoBehaviour
     private IEnumerator DamageReaction()
     {
         //wyrm.GetComponent<WyrmHealth>().anim.SetBool("IsDamaged", true);
-        wyrm.GetComponent<BoxCollider>().enabled = false;
+        wyrmCollision.GetComponent<BoxCollider>().enabled = false;
 
         Vector3 shakePos = wyrm.transform.position + Vector3.up * 0.2f;
         float reactionTime = 0.2f;
@@ -134,7 +135,7 @@ public class WhackAMoleController : MonoBehaviour
 
         yield return StartCoroutine(MoveVertically(wyrm, wyrm.transform.position, wyrm.transform.position - Vector3.up * height, animationDuration));
 
-        wyrm.GetComponent<BoxCollider>().enabled = true;
+        wyrmCollision.GetComponent<BoxCollider>().enabled = true;
     }
 
     public void winCondition()
@@ -142,6 +143,7 @@ public class WhackAMoleController : MonoBehaviour
         //script para parar el juego
         Debug.Log("¡Has ganado!");
         StopAllCoroutines(); // Detener todos los coroutines para que el wyrm no se mueva más
+        wyrm.SetActive(false);
 
         GameManager.Instance.LevelWyrmCompleted = true;
         GameManager.Instance.AddMonsterToBox(4);

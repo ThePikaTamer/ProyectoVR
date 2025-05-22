@@ -5369,7 +5369,7 @@ Transform:
   m_GameObject: {fileID: 59410612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.05, y: 0.5167, z: 3.01}
+  m_LocalPosition: {x: -0.05, y: 0.37, z: 3.01}
   m_LocalScale: {x: 6, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10979,10 +10979,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 122
+  m_Constraints: 126
   m_CollisionDetection: 0
 --- !u!65 &135967352
 BoxCollider:
@@ -13018,6 +13018,7 @@ GameObject:
   - component: {fileID: 444917206}
   - component: {fileID: 444917205}
   - component: {fileID: 444917204}
+  - component: {fileID: 444917209}
   m_Layer: 0
   m_Name: Book
   m_TagString: Untagged
@@ -13292,6 +13293,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 444917202}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &444917209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444917202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a065ba07d71cb54b8ac6c1e583acb5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  referencePoint: {fileID: 1854839881}
+  respawnTime: 7
+  distanceThreshold: 0.5
 --- !u!1 &449898051
 GameObject:
   m_ObjectHideFlags: 0
@@ -13979,7 +13995,7 @@ Transform:
   m_GameObject: {fileID: 500368887}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70710576, z: -0, w: 0.7071079}
-  m_LocalPosition: {x: 2.6, y: 0.5167, z: 1.871}
+  m_LocalPosition: {x: 2.6, y: 0.37, z: 1.871}
   m_LocalScale: {x: 4.5420003, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16051,7 +16067,7 @@ Transform:
   m_GameObject: {fileID: 772189139}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5167, z: -15}
+  m_LocalPosition: {x: 0, y: 0.37, z: -15}
   m_LocalScale: {x: 15, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16324,7 +16340,7 @@ Transform:
   m_GameObject: {fileID: 792465436}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: 0.5167, z: 0}
+  m_LocalPosition: {x: -5, y: 0.37, z: 0}
   m_LocalScale: {x: 6, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16645,7 +16661,7 @@ Transform:
   m_GameObject: {fileID: 821920307}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5, y: 0.5167, z: 0}
+  m_LocalPosition: {x: 5, y: 0.37, z: 0}
   m_LocalScale: {x: 6, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19227,7 +19243,7 @@ Transform:
   m_GameObject: {fileID: 1085820490}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70710677, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -7.5, y: 0.5167, z: -7.5}
+  m_LocalPosition: {x: -7.5, y: 0.37, z: -7.5}
   m_LocalScale: {x: 15, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27782,7 +27798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7894589eee0af0d41831d41e45e818c8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.67
+      value: -1.1016026
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7894589eee0af0d41831d41e45e818c8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -28215,7 +28231,7 @@ Transform:
   m_GameObject: {fileID: 1434276089}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70710677, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 7.5, y: 0.5167, z: -7.5}
+  m_LocalPosition: {x: 7.5, y: 0.37, z: -7.5}
   m_LocalScale: {x: 15, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28896,7 +28912,7 @@ Transform:
   m_GameObject: {fileID: 1514481542}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70710576, z: -0, w: 0.7071079}
-  m_LocalPosition: {x: -2.74, y: 0.5167, z: 1.871}
+  m_LocalPosition: {x: -2.74, y: 0.37, z: 1.871}
   m_LocalScale: {x: 4.5420003, y: 2.5032632, z: 1.31}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33279,6 +33295,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1824426535}
   m_CullTransparentMesh: 1
+--- !u!1 &1854839880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1854839881}
+  m_Layer: 0
+  m_Name: SpawnBook
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1854839881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854839880}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.7698975, y: 0.42537427, z: -0.83988005}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1858042835
 GameObject:
   m_ObjectHideFlags: 0
@@ -37102,3 +37149,4 @@ SceneRoots:
   - {fileID: 1417150480}
   - {fileID: 1703341462}
   - {fileID: 774503395}
+  - {fileID: 1854839881}
