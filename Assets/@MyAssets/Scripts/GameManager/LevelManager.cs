@@ -13,6 +13,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private Button btnNivelKamaitachi;
     [SerializeField] private Button btnBattle2;
 
+    public int battleLevelCurrent;
 
     // Start is called before the first frame update
     void Start()
@@ -24,13 +25,6 @@ public class LevelManager : MonoBehaviour
         btnNivelWyrm.interactable = GameManager.Instance.Battle1Completed;
         btnBattle2.interactable = GameManager.Instance.LevelWyrmCompleted;
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
 
     public void LoadSlimeGame()
     {
@@ -47,9 +41,9 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(3);
     }
 
-    public void LoadBattle1Game()
+    public void LoadKamaitachiGame()
     {
-        SceneManager.LoadScene(5);
+        //SceneManager.LoadScene(4);
     }
 
     public void LoadWyrmGame()
@@ -57,13 +51,33 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(4);
     }
 
+    public void LoadBattle1Game()
+    {
+        SceneManager.LoadScene(5);
+    }
     public void LoadBattle2Game()
     {
         //SceneManager.LoadScene(5);
     }
 
-    public void LoadKamaitachiGame()
+    public void SetBattleLevel(int level)
     {
-        //SceneManager.LoadScene(4);
+        battleLevelCurrent = level;
+    }
+    public void LoadBattleGame()
+    {
+        switch (battleLevelCurrent)
+        {
+            case 1:
+                SceneManager.LoadScene(5);
+                break;
+
+            case 2:
+                SceneManager.LoadScene(6);
+                break;
+
+            default:
+                break;
+        }
     }
 }

@@ -194,7 +194,7 @@ Transform:
   m_GameObject: {fileID: 63353941}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.67803365, z: -0, w: 0.7350309}
-  m_LocalPosition: {x: 4.990302, y: -2.0397305, z: 0.6941776}
+  m_LocalPosition: {x: 4.9903274, y: -2.629714, z: 0.69380665}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -478,7 +478,6 @@ GameObject:
   - component: {fileID: 179959219}
   - component: {fileID: 179959218}
   - component: {fileID: 179959217}
-  - component: {fileID: 179959220}
   m_Layer: 0
   m_Name: WaterFalling
   m_TagString: Water
@@ -5299,27 +5298,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1390217092}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!65 &179959220
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 179959216}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 5, y: 5, z: 0.37}
-  m_Center: {x: 0, y: 0, z: 0.33}
 --- !u!1 &194044900 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8bdd8b678a211524a9ba03702bebf2a1, type: 3}
@@ -10371,7 +10349,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7.2297, y: 8.2801, z: -47.5}
-  m_LocalScale: {x: 80.96314, y: 25.395517, z: 2.5515}
+  m_LocalScale: {x: 93.7, y: 25.395517, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 620783453}
@@ -11392,9 +11370,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 63353942}
   - {fileID: 270582071}
   - {fileID: 1352617924}
-  - {fileID: 63353942}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -85.38, z: 0}
 --- !u!1 &705507993
@@ -11520,7 +11498,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7.2297, y: 8.2801, z: 11.6}
-  m_LocalScale: {x: 80.96314, y: 25.395517, z: 2.5515}
+  m_LocalScale: {x: 93.7, y: 25.395517, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 620783453}
@@ -16936,7 +16914,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071066, z: -0, w: 0.70710695}
   m_LocalPosition: {x: -30.6, y: 8.2801, z: -20.3}
-  m_LocalScale: {x: 80.96314, y: 25.395517, z: 2.5515}
+  m_LocalScale: {x: 80.96314, y: 25.395517, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 620783453}
@@ -22279,7 +22257,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Bucket Fill
+  m_text: Cantidad de agua
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -25235,7 +25213,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071066, z: -0, w: 0.70710695}
   m_LocalPosition: {x: 43.9, y: 8.2801, z: -20.3}
-  m_LocalScale: {x: 80.96314, y: 25.395517, z: 2.5515}
+  m_LocalScale: {x: 80.96314, y: 25.395517, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 620783453}

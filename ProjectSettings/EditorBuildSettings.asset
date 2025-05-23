@@ -23,6 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/@MyAssets/Scenes/CombatSim.unity
     guid: 51778656568620840aa870beaa7eed38
+  - enabled: 1
+    path: Assets/@MyAssets/Scenes/CombatSim2.unity
+    guid: 6b6459aed2866a24cab511237777dd77
   - enabled: 0
     path: Assets/@MyAssets/Scenes/CombatSimTesteo.unity
     guid: 644cd3fe0f2022940bad5687f7f48cbd
