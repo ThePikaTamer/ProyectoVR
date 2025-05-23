@@ -75,6 +75,14 @@
         "Selecciona tu acción desde la tableta que tienes al lado.",
         "¡Buena suerte en el combate!"
       ]
+    },
+    {
+      "scene": "CombatSim2",
+      "sentences": [
+        "Empieza el segundo combate.",
+        "Te enfrentas a un oponente más fuerte que el anterior.",
+        "¡Buena suerte! Te estaré animando."
+      ]
     }
   ]
 }

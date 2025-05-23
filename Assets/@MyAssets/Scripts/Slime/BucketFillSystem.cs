@@ -11,7 +11,7 @@ public class BucketFillSystem : MonoBehaviour
     [SerializeField] bool isFilled;
     public bool filling=false;
 
-    public GameObject waterParticles;
+    public ParticleSystem waterParticles;
 
     private bool isInvoking = false; // Para controlar cuándo está invocando removeWater
 
@@ -21,7 +21,11 @@ public class BucketFillSystem : MonoBehaviour
     {
         fillSlider.value = 0.0f;
         isFilled = false;
-        waterParticles.SetActive(false);
+        //waterParticles.SetActive(false);
+
+        // Aseguramos que está parado y limpio al iniciar
+        waterParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        waterParticles.Clear();
     }
 
     // Update is called once per frame
@@ -31,11 +35,17 @@ public class BucketFillSystem : MonoBehaviour
         if (this.transform.rotation.eulerAngles.z>=90 &&isFilled==true)
         {
             filling = true;
-            waterParticles.SetActive(true);
+
+            // Si aún no está emitiendo, limpia restos y arranca
+            if (!waterParticles.isEmitting)
+            {
+                waterParticles.Clear();
+                waterParticles.Play();
+            }
 
             if (!isInvoking) // Solo invoca si no se está ya invocando
             {
-                InvokeRepeating("removeWater", 1f, 1f);
+                InvokeRepeating(nameof(removeWater), 1f, 1f);
                 isInvoking = true;
             }
         }
@@ -43,7 +53,11 @@ public class BucketFillSystem : MonoBehaviour
         else
         {
             filling = false;
-            waterParticles.SetActive(false);
+            //waterParticles.SetActive(false);
+            // Para el sistema y borra partículas activas
+            if (waterParticles.isEmitting)
+                waterParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
 
             if (isInvoking) // Cancela si ya no se cumple la condición
             {
@@ -62,6 +76,8 @@ public class BucketFillSystem : MonoBehaviour
     {
         if(other.tag == "Water")
         {
+            waterParticles.Clear();
+
             currentWater = fillSlider.maxValue;
             isFilled = true;
         }

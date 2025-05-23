@@ -8,9 +8,10 @@ public class SlimeRecruit : MonoBehaviour
     private float maxLife;
 
     private bool isAddingWater = false; // Para controlar cuándo se invoca addWater
-    private bool hasTriggeredCapture = false;
+    //private bool hasTriggeredCapture = false;
+    private BucketFillSystem currentBucket;    // <- guarda la ref. al cubo
+    //public BucketFillSystem currentBucket;    // <- guarda la ref. al cubo
 
-    private CatchMonster isCatchable;
     public GameObject catchActive;
 
     [SerializeField] private Animator slimeAnimator;
@@ -27,21 +28,6 @@ public class SlimeRecruit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        /*float normalizedLife = Mathf.Clamp01(currentLife / maxLife);
-        slimeAnimator.Play("Revive", 0, normalizedLife);
-        // Si se desea congelar la animación en ese frame, habilitar la siguiente línea:
-        slimeAnimator.speed = 0;
-
-        if (currentLife>=maxLife)
-        {
-            catchActive.SetActive(true); //cambiar: animación de slime
-            //isCatchable.isCatchable=true;
-            slimeAnimator.Play("Idle");
-            
-            //GameManager.Instance.LevelSlimeCompleted = true;
-            //Invoke(nameof(returnToMain), 5f);
-        }*/
-
         if (currentLife < maxLife)
         {
             // Actualiza el parámetro para que la transición quede en "Revive"
@@ -62,9 +48,9 @@ public class SlimeRecruit : MonoBehaviour
         }
 
         // Lógica para activar el catchActive y otros eventos de nivel completado
-        if (currentLife >= maxLife && !hasTriggeredCapture)
+        if (currentLife >= maxLife)// && !hasTriggeredCapture)
         {
-            hasTriggeredCapture = true; //así se hace una sola vez
+            //hasTriggeredCapture = true; //así se hace una sola vez
             catchActive.SetActive(true);
             GameManager.Instance.LevelSlimeCompleted = true;
             GameManager.Instance.AddMonsterToBox(0);
@@ -72,68 +58,41 @@ public class SlimeRecruit : MonoBehaviour
         }
     }
 
-    public void addWater(BucketFillSystem fill)
-    {
-        if(fill.filling && currentLife < maxLife)
-        {
-            currentLife += 0.1f;
-            currentLife = Mathf.Min(currentLife, maxLife); // Asegura que no pase de maxLife
-            Debug.Log("Vida actual del slime: " + currentLife);
-        }
-    }
-
-    /*private void OnTriggerEnter(Collider other)
-    {
-        if (other.tag == "Water" && !isAddingWater) // Verifica que aún no se está invocando
-        {
-            BucketFillSystem bucket = other.GetComponentInParent<BucketFillSystem>();
-
-            if (bucket != null)
-            {
-                isAddingWater = true;
-                InvokeRepeating("AddWaterFromBucket", 1f, 1f);
-            }
-        }
-    }*/
 
     private void OnParticleCollision(GameObject other)
     {
         if (other.tag == "Water" && !isAddingWater) // Verifica que aún no se está invocando
         {
-            BucketFillSystem bucket = other.GetComponentInParent<BucketFillSystem>();
+            // 1) guardamos el cubo que vierte
+            currentBucket = other.GetComponentInParent<BucketFillSystem>();
+            if (currentBucket == null) return;
 
-            if (bucket != null)
-            {
-                isAddingWater = true;
-                InvokeRepeating("AddWaterFromBucket", 1f, 1f);
-            }
-        }
-    }
-
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.tag == "Water")
-        {
-            isAddingWater = false;
-            CancelInvoke("AddWaterFromBucket"); // Detén la invocación cuando salga del agua
+            // 2) arrancamos la invocación
+            isAddingWater = true;
+            InvokeRepeating(nameof(AddWaterFromBucket), 1f, 1f);
         }
     }
 
     void AddWaterFromBucket()
     {
-        if (isAddingWater)
+        // Si el cubo dejó de verter, cancelamos TODO
+        if (currentBucket == null || !currentBucket.filling)
         {
-            BucketFillSystem bucket = FindObjectOfType<BucketFillSystem>(); // Obtén el cubo que está llenando
-            if (bucket != null)
-            {
-                addWater(bucket);
-            }
+            isAddingWater = false;
+            CancelInvoke(nameof(AddWaterFromBucket));
+            return;
+        }
+
+        // Si sigue vertiendo, le damos agua
+        if (currentLife < maxLife)
+        {
+            currentLife += 0.1f;
+            currentLife = Mathf.Min(currentLife, maxLife);
+            Debug.Log("Vida actual del slime: " + currentLife);
         }
     }
 
     //si is Catchable= true--> activar el script de capturar monstruo
-
     void returnToMain()
     {
         GameManager.Instance.LoadLoby();
