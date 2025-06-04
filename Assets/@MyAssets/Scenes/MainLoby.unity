@@ -27025,7 +27025,12 @@ MonoBehaviour:
   Battle2Completed: 0
   playerBox: 
   selectedForBattle: 
-  monsterSprites: []
+  monsterSprites:
+  - {fileID: 21300000, guid: b13195adf56a9804abd1caeae7dfb2e6, type: 3}
+  - {fileID: 21300000, guid: 207a457e1ea86434bbcf9c7b81f55dd6, type: 3}
+  - {fileID: 21300000, guid: 6674543ff0f06bf4baace2cdba10bc35, type: 3}
+  - {fileID: 21300000, guid: b7b65e15bdd6c8145a1914186faf945b, type: 3}
+  - {fileID: 21300000, guid: 8a10adac10fddfa4e9089ad32257a38d, type: 3}
 --- !u!1 &1317422316 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5bfca7a48ebe76245bc83080343500cb, type: 3}
@@ -28495,7 +28500,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Usa la tableta para elegir tus monstruos.
+  m_text: Usa la tableta a tu derecha para elegir tus monstruos.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
