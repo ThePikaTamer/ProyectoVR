@@ -13,15 +13,11 @@ public class MonsterSlot : MonoBehaviour
     private int monsterIndex;
     private Action<int, bool> onToggle;
 
-    /// <summary>
-    /// Sólo recibe el índice y muestra un texto genérico.
-    /// </summary>
     public void Setup(int index, Action<int, bool> callback)
     {
         monsterIndex = index;
-        nameText.text = "Monstruo " + index;   // o cualquier etiqueta que prefieras
+        nameText.text = "Monstruo " + index;
 
-        //Aquí asignamos el sprite desde el GameManager
         var sprites = GameManager.Instance.monsterSprites;
         if (index >= 0 && index < sprites.Count)
             iconImage.sprite = sprites[index];

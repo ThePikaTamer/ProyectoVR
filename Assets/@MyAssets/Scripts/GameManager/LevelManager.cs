@@ -51,14 +51,14 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(4);
     }
 
-    public void LoadBattle1Game()
+    /*public void LoadBattle1Game()
     {
         SceneManager.LoadScene(5);
     }
     public void LoadBattle2Game()
     {
-        //SceneManager.LoadScene(5);
-    }
+        SceneManager.LoadScene(6);
+    }*/
 
     public void SetBattleLevel(int level)
     {

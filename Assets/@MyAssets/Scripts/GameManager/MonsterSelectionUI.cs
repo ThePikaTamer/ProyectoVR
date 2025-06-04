@@ -6,11 +6,10 @@ using UnityEngine.UI;
 
 public class MonsterSelectionUI : MonoBehaviour
 {
-    public Transform contentParent;      // Panel donde instancias los slots
-    public GameObject monsterSlotPrefab; // Prefab UI
+    public Transform contentParent;
+    public GameObject monsterSlotPrefab;
     public Button proceedButton;
 
-    // Start is called before the first frame update
     void Start()
     {
         // Vaciamos la selección anterior
@@ -26,11 +25,6 @@ public class MonsterSelectionUI : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
 
     void OnToggleSlot(int idx, bool isOn)
     {
@@ -42,7 +36,6 @@ public class MonsterSelectionUI : MonoBehaviour
             else
             {
                 Debug.Log("Solo puedes seleccionar hasta 4 monstruos.");
-                // opcional: desactivar el toggle aquí
             }
         }
         else
@@ -51,11 +44,5 @@ public class MonsterSelectionUI : MonoBehaviour
         }
 
         proceedButton.interactable = sel.Count > 0;
-    }
-
-    public void OnProceed()
-    {
-        // Ahora CombatManager verá esos índices y cargará los Monster con JsonLoader
-        //SceneManager.LoadScene("BattleScene");
     }
 }

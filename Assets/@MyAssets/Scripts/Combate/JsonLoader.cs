@@ -27,7 +27,7 @@ public class JsonLoader : MonoBehaviour
         string ataquesPath = Path.Combine(Application.streamingAssetsPath, "ataques.json");
         string elementosPath = Path.Combine(Application.streamingAssetsPath, "elementos.json");
 
-        // Cargar monstruos.json
+        //Cargar monstruos.json
         UnityWebRequest requestMonstruos = UnityWebRequest.Get(monstruosPath);
         yield return requestMonstruos.SendWebRequest();
 
@@ -45,7 +45,7 @@ public class JsonLoader : MonoBehaviour
             }
         }
 
-        // Cargar ataques.json
+        //Cargar ataques.json
         UnityWebRequest requestAtaques = UnityWebRequest.Get(ataquesPath);
         yield return requestAtaques.SendWebRequest();
 
@@ -58,7 +58,7 @@ public class JsonLoader : MonoBehaviour
             attackList = JsonUtility.FromJson<AttackList>(requestAtaques.downloadHandler.text);
         }
 
-        // Cargar elementos.json
+        //Cargar elementos.json
         UnityWebRequest requestElementos = UnityWebRequest.Get(elementosPath);
         yield return requestElementos.SendWebRequest();
         if (requestElementos.result != UnityWebRequest.Result.Success)
@@ -71,7 +71,6 @@ public class JsonLoader : MonoBehaviour
             AttackExecutor.elementosData = elementosData;
         }
 
-        //unity event UnityEvent blabla = new UnityEvent();  blabla.Invoke();
         onJsonLoaded.Invoke();
     }
 }

@@ -11,12 +11,11 @@ public class NavigationScript : MonoBehaviour
     private NavMeshAgent agent;
 
     private Transform targetPoint;
-    public float pointTolerance = 1.0f; // Tolerancia para considerar que ha llegado al waypoint
+    public float pointTolerance = 1.0f;
     int current = 0;
 
     //private bool going;
 
-    // Start is called before the first frame update
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -51,5 +50,3 @@ public class NavigationScript : MonoBehaviour
         }
     }
 }
-
-//sugrerencias por ChatGPT

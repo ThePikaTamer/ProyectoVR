@@ -10,20 +10,12 @@ public class WyrmHealth : MonoBehaviour
     private WhackAMoleController controller;
     public Animator anim;
 
-    // Start is called before the first frame update
     void Start()
     {
         currentHealth = maxHealth;
         controller = GameObject.FindGameObjectWithTag("Controller").GetComponent<WhackAMoleController>();
         anim = GetComponentInChildren<Animator>();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
 
     public void takeDamage(float damage)
     {

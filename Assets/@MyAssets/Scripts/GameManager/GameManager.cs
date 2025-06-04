@@ -28,7 +28,6 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        // Patrón Singleton: si no existe GameManager, este pasa a ser el principal.
         if (Instance == null)
         {
             Instance = this;
@@ -40,10 +39,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Llamar tras superar el minijuego:
+    // Llamar tras superar el minijuego correspondiente
     public void AddMonsterToBox(int monIndex)
     {
-        // Asegúrate de inicializar el monstruo
         playerBox.Add(monIndex);
     }
 

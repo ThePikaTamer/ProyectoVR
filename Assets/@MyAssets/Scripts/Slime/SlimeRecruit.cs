@@ -7,17 +7,15 @@ public class SlimeRecruit : MonoBehaviour
     [SerializeField] private float currentLife;
     private float maxLife;
 
-    private bool isAddingWater = false; // Para controlar cuándo se invoca addWater
+    private bool isAddingWater = false;
     //private bool hasTriggeredCapture = false;
-    private BucketFillSystem currentBucket;    // <- guarda la ref. al cubo
-    //public BucketFillSystem currentBucket;    // <- guarda la ref. al cubo
+    private BucketFillSystem currentBucket;
 
     public GameObject catchActive;
 
     [SerializeField] private Animator slimeAnimator;
 
 
-    // Start is called before the first frame update
     void Start()
     {
         maxLife = 5;
@@ -25,7 +23,6 @@ public class SlimeRecruit : MonoBehaviour
         catchActive.SetActive(false);
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (currentLife < maxLife)
@@ -47,10 +44,8 @@ public class SlimeRecruit : MonoBehaviour
             slimeAnimator.speed = 1;
         }
 
-        // Lógica para activar el catchActive y otros eventos de nivel completado
-        if (currentLife >= maxLife)// && !hasTriggeredCapture)
+        if (currentLife >= maxLife)
         {
-            //hasTriggeredCapture = true; //así se hace una sola vez
             catchActive.SetActive(true);
             GameManager.Instance.LevelSlimeCompleted = true;
             GameManager.Instance.AddMonsterToBox(0);
@@ -61,13 +56,11 @@ public class SlimeRecruit : MonoBehaviour
 
     private void OnParticleCollision(GameObject other)
     {
-        if (other.tag == "Water" && !isAddingWater) // Verifica que aún no se está invocando
+        if (other.tag == "Water" && !isAddingWater)
         {
-            // 1) guardamos el cubo que vierte
             currentBucket = other.GetComponentInParent<BucketFillSystem>();
             if (currentBucket == null) return;
 
-            // 2) arrancamos la invocación
             isAddingWater = true;
             InvokeRepeating(nameof(AddWaterFromBucket), 1f, 1f);
         }
@@ -92,7 +85,6 @@ public class SlimeRecruit : MonoBehaviour
         }
     }
 
-    //si is Catchable= true--> activar el script de capturar monstruo
     void returnToMain()
     {
         GameManager.Instance.LoadLoby();

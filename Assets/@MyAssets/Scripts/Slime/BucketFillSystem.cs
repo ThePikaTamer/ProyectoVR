@@ -16,34 +16,29 @@ public class BucketFillSystem : MonoBehaviour
     private bool isInvoking = false; // Para controlar cuándo está invocando removeWater
 
 
-    // Start is called before the first frame update
     void Start()
     {
         fillSlider.value = 0.0f;
         isFilled = false;
         //waterParticles.SetActive(false);
 
-        // Aseguramos que está parado y limpio al iniciar
         waterParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         waterParticles.Clear();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        //if ((Vector3.Angle(Vector3.down, transform.forward) <= 90f)&&isFilled==true)
         if (this.transform.rotation.eulerAngles.z>=90 &&isFilled==true)
         {
             filling = true;
 
-            // Si aún no está emitiendo, limpia restos y arranca
             if (!waterParticles.isEmitting)
             {
                 waterParticles.Clear();
                 waterParticles.Play();
             }
 
-            if (!isInvoking) // Solo invoca si no se está ya invocando
+            if (!isInvoking)
             {
                 InvokeRepeating(nameof(removeWater), 1f, 1f);
                 isInvoking = true;
@@ -56,10 +51,11 @@ public class BucketFillSystem : MonoBehaviour
             //waterParticles.SetActive(false);
             // Para el sistema y borra partículas activas
             if (waterParticles.isEmitting)
+            {
                 waterParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
 
-
-            if (isInvoking) // Cancela si ya no se cumple la condición
+            if (isInvoking)
             {
                 CancelInvoke("removeWater");
                 isInvoking = false;
@@ -91,7 +87,7 @@ public class BucketFillSystem : MonoBehaviour
         }
         else
         {
-            CancelInvoke("removeWater"); // Detén cuando el agua llegue al mínimo
+            CancelInvoke("removeWater");
             isInvoking = false;
         }
     }

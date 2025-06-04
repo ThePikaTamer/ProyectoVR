@@ -36,10 +36,6 @@ public class Monster
         Debug.Log(nombre + " recibe " + daño + " de daño. Salud actual: " + currentHealth);
     }
 
-    /// <summary>
-    /// Crea una copia independiente de este Monster,
-    /// con sus propias listas y currentHealth reinicializado.
-    /// </summary>
     public Monster Clone()
     {
         Monster copia = new Monster();

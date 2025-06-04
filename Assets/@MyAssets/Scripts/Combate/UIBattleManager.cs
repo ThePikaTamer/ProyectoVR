@@ -6,7 +6,7 @@ using TMPro;
 
 public class UIBattleManager : MonoBehaviour
 {
-    // Referencias a los sliders de vida
+    //Sliders de vida
     public Slider playerHealthSlider;
     public Slider enemyHealthSlider;
 
@@ -14,13 +14,9 @@ public class UIBattleManager : MonoBehaviour
     public GameObject attackPanel;
     public GameObject monsterPanel;
 
-    // Botones para ataques (asumiendo que el número de botones es fijo)
-    public List<Button> attackButtons;
+    public List<Button> attackButtons; // Botones para ataques
+    public List<Button> monsterButtons; // Botones para la lista de monstruos
 
-    // Botones para la lista de monstruos (por ejemplo, al cambiar de monstruo)
-    public List<Button> monsterButtons;
-
-    // Referencia al CombatManager
     public CombatManager combatManager;
 
     //nombres de los monstruos
@@ -43,21 +39,17 @@ public class UIBattleManager : MonoBehaviour
         }
     }
 
-    // Configura los botones de ataque con los nombres correspondientes
-    // attackIds: lista de identificadores de los ataques del monstruo actual
-    // attackList: objeto que contiene la lista de ataques cargados desde el JSON
+    // Configurar los botones de ataque con los nombres correspondientes
     public void SetupAttackButtons(List<string> attackIds, AttackList attackList)
     {
-        // Suponemos que hay tantos botones como máximo de ataques que puede tener un monstruo
+        //mismo número de botones que ataques que puede tener un monstruo (3)
         for (int i = 0; i < attackButtons.Count; i++)
         {
             if (i < attackIds.Count)
             {
-                // Buscar el ataque correspondiente por su id
                 Attack atk = attackList.ataques.Find(a => a.id == attackIds[i]);
                 if (atk != null)
                 {
-                    // Buscar el componente TextMeshProUGUI dentro del botón
                     TextMeshProUGUI txt = attackButtons[i].GetComponentInChildren<TextMeshProUGUI>();
                     if (txt != null)
                     {
@@ -68,10 +60,8 @@ public class UIBattleManager : MonoBehaviour
                         Debug.LogWarning("No se encontró un TextMeshProUGUI en el botón " + i);
                     }
 
-                    // Remover listeners previos para evitar llamadas duplicadas
                     attackButtons[i].onClick.RemoveAllListeners();
 
-                    // Es importante capturar el valor actual de atk.id en una variable local
                     string currentAttackId = atk.id;
                     attackButtons[i].onClick.AddListener(() => {
                         combatManager.ExecuteTurnWrapper(currentAttackId);
@@ -82,13 +72,12 @@ public class UIBattleManager : MonoBehaviour
             }
             else
             {
-                // Si no hay ataque para este botón, se oculta
                 attackButtons[i].gameObject.SetActive(false);
             }
         }
     }
 
-    // Configura los botones para seleccionar monstruos
+    // Configurar los botones para seleccionar monstruos
     public void SetupMonsterButtons(List<Monster> monsters)
     {
         for (int i = 0; i < monsterButtons.Count; i++)
@@ -106,9 +95,8 @@ public class UIBattleManager : MonoBehaviour
                     Debug.LogWarning("No se encontró un TextMeshProUGUI en el botón de monstruo " + i);
                 }
 
-                // Remueve cualquier listener previo y añade uno nuevo para cambiar al monstruo correspondiente
                 monsterButtons[i].onClick.RemoveAllListeners();
-                int index = i; // Capturamos el índice actual para usarlo en la lambda
+                int index = i;
                 monsterButtons[i].onClick.AddListener(() => {
                     combatManager.ChangePlayerMonster(index);
                 });
@@ -122,14 +110,12 @@ public class UIBattleManager : MonoBehaviour
         }
     }
 
-    // Métodos para mostrar u ocultar los paneles
     public void ShowAttackPanel(bool show)
     {
         if (attackPanel != null)
             attackPanel.SetActive(show);
     }
 
-    // Método para mostrar u ocultar el panel de cambio de monstruo
     public void ShowMonsterPanel(bool show)
     {
         if (monsterPanel != null)

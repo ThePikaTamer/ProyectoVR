@@ -5,42 +5,16 @@ using UnityEngine;
 public class MonsterSummon : MonoBehaviour
 {
     // Lista de prefabs en el mismo orden que tus monstruos en jsonLoader.monsterList.monstruos
-    [Header("Prefabs de monstruos (ordenados igual que en MonsterList)")]
     public List<GameObject> monsterPrefabs;
 
-    // Referencia al JsonLoader para poder encontrar el índice de cada Monster
-    [Header("Referencia a JsonLoader")]
     public JsonLoader jsonLoader;
 
-    // Ejemplo de transform vacíos en el escenario para posicionar a los monstruos
-    // Si quieres más de uno (por ejemplo, posiciones para cada monstruo) amplía esta lógica
-    [Header("Posiciones donde aparezcan el monstruo del jugador y del enemigo")]
     public Transform playerSpawnPoint;
     public Transform enemySpawnPoint;
 
-    // Internamente guardaremos la relación: Monster -> GameObject instanciado
+    //relación: Monster -> GameObject instanciado
     private Dictionary<Monster, GameObject> monsterInstances = new Dictionary<Monster, GameObject>();
 
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    /// <summary>
-    /// Instancia un prefab según el índice del monstruo en la lista JSON,
-    /// lo coloca en el spawnPoint y lo deja en idle.
-    /// </summary>
-    /// <param name="monster">Datos del monstruo (stats, nombre...). Debe existir en monsterList.</param>
-    /// <param name="spawnPoint">Posición donde se instanciará el prefab.</param>
-    /// <returns>El GameObject instanciado o null si hay algún problema.</returns>
     public GameObject SummonMonster(Monster monster, Transform spawnPoint)
     {
         if (jsonLoader == null || jsonLoader.monsterList == null)
@@ -49,7 +23,6 @@ public class MonsterSummon : MonoBehaviour
             return null;
         }
 
-        // Hallamos el índice de este monstruo en la lista principal (según el orden en monstruos.json)
         int monsterIndex = jsonLoader.monsterList.monstruos
             .FindIndex(m => m.nombre == monster.nombre);
 
@@ -72,15 +45,12 @@ public class MonsterSummon : MonoBehaviour
             spawnPoint.rotation
         );
 
-
-        // Asignamos la animación de idle (si tu Animator por defecto no está ya en idle)
         Animator anim = newMonsterGO.GetComponentInChildren<Animator>();
         if (anim != null)
         {
-            // anim.SetBool("IsIdle", true); // si lo necesitas
+            // anim.SetBool("IsIdle", true);
         }
 
-        // Guardamos en el diccionario para luego poder acceder
         monsterInstances[monster] = newMonsterGO;
         return newMonsterGO;
     }
@@ -92,20 +62,14 @@ public class MonsterSummon : MonoBehaviour
             GameObject go = monsterInstances[monster];
             if (go != null)
             {
-                // Lo destruye directamente.
-                // Si prefieres que el "cadáver" permanezca, podrías desactivarlo en vez de Destroy.
                 Destroy(go);
             }
 
-            // Lo quitamos del diccionario para no duplicar
             monsterInstances.Remove(monster);
         }
     }
 
 
-    /// <summary>
-    /// Inicia la animación de ataque en el Animator del monstruo indicado.
-    /// </summary>
     public void PlayAttackAnimation(Monster monster)
     {
         Animator anim = GetMonsterAnimator(monster);
@@ -117,9 +81,6 @@ public class MonsterSummon : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Para dejar de atacar (por ejemplo, tras completar la animación).
-    /// </summary>
     public void StopAttackAnimation(Monster monster)
     {
         Animator anim = GetMonsterAnimator(monster);
@@ -130,9 +91,6 @@ public class MonsterSummon : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Activa la animación de daño en el monstruo defensor.
-    /// </summary>
     public void PlayDamagedAnimation(Monster monster)
     {
         Animator anim = GetMonsterAnimator(monster);
@@ -143,9 +101,6 @@ public class MonsterSummon : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Detiene la animación de daño (una vez finaliza).
-    /// </summary>
     public void StopDamagedAnimation(Monster monster)
     {
         Animator anim = GetMonsterAnimator(monster);
@@ -156,9 +111,6 @@ public class MonsterSummon : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Reproduce la animación de derrotado.
-    /// </summary>
     public void PlayDefeatedAnimation(Monster monster)
     {
         Animator anim = GetMonsterAnimator(monster);
@@ -168,9 +120,6 @@ public class MonsterSummon : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Devuelve el Animator correspondiente a un Monster.
-    /// </summary>
     public Animator GetMonsterAnimator(Monster monster)
     {
         if (monsterInstances.ContainsKey(monster))

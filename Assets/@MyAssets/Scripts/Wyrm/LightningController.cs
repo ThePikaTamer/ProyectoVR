@@ -19,19 +19,13 @@ public class LightningController : MonoBehaviour
         lightning3.SetActive(false);
 
         audioSource = gameObject.GetComponent<AudioSource>();
-        Invoke("CallLightning", 1.75f);//hacerlo más largo, quizás?
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Invoke("CallLightning", 1.75f);
     }
 
     void CallLightning()
     {
-        int rand = Random.Range(0, 3); //cada 30 seconds?
-        //change to switch?
+        int rand = Random.Range(0, 3);
+
         if(rand==0)
         {
             lightning1.SetActive(true);
@@ -60,12 +54,12 @@ public class LightningController : MonoBehaviour
         lightning3.SetActive(false);
 
         float randTime = Random.Range(3.5f, 7.7f);
-        Invoke("CallLightning", randTime);//hacerlo más largo, quizás?
+        Invoke("CallLightning", randTime);
     }
 
     void CallThunder()
     {
-        //lightningAudio.SetActive(true); //añadir más con random para crear más variedad
+        //lightningAudio.SetActive(true);
         int r = Random.Range(0, lightningAudios.Length);
         audioSource.PlayOneShot(lightningAudios[r]);
         //Invoke("EndThunder", 3.4f);

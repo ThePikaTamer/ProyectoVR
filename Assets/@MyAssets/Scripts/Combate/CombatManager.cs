@@ -23,15 +23,13 @@ public class CombatManager : MonoBehaviour
     public MonsterSummon monsterSummon;
 
     //Para el rival
-    [Header("Índices de monstruos")]
-    [Tooltip("Cada número es la posición en monsterList.monstruos")]
+    [Header("Índices de monstruos rival")]
     [SerializeField] private List<int> enemyIndices;
 
     void Awake()
     {
         AttackExecutor.monsterSummon = monsterSummon;
 
-        // Suscribirse al evento de finalización de carga
         if (jsonLoader != null)
         {
             jsonLoader.onJsonLoaded.AddListener(InitCombat);
@@ -42,7 +40,7 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-    // Este método se llamará cuando los JSON se hayan cargado
+    //Cuando los JSON se hayan cargado
     void InitCombat()
     {
         if (jsonLoader.monsterList == null)
@@ -51,13 +49,7 @@ public class CombatManager : MonoBehaviour
             return;
         }
 
-        // Configuración de los monstruos: ejemplo de asignación
-        /*playerMonsters = new List<Monster>();
-
-        playerMonsters.Add(jsonLoader.monsterList.monstruos[0]);
-        playerMonsters.Add(jsonLoader.monsterList.monstruos[3]);*/
-
-        // Ahora: carga los monstruos que el jugador seleccionó
+        //cargar los monstruos seleccionados
         playerMonsters = new List<Monster>();
         foreach (int idx in GameManager.Instance.selectedForBattle)
         {
@@ -74,10 +66,6 @@ public class CombatManager : MonoBehaviour
             playerMonsters.Add(jsonLoader.monsterList.monstruos[0].Clone());
         }
 
-
-        /*enemyMonsters = new List<Monster>();
-        enemyMonsters.Add(jsonLoader.monsterList.monstruos[1]);
-        enemyMonsters.Add(jsonLoader.monsterList.monstruos[2]);*/
         enemyMonsters = new List<Monster>();
         for (int i = 0; i < enemyIndices.Count; i++)
         {
@@ -113,11 +101,7 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Ejecuta el turno actual.
-    /// playerAttackId: id del ataque elegido por el jugador.
-    /// changeMonster: si es true, el jugador cambia de monstruo en lugar de atacar.
-    /// </summary>
+    //lógica de ejecución de ataques
     public IEnumerator ExecuteTurn(string playerAttackId, bool changeMonster = false)
     {
         if (playerCurrent == null || enemyCurrent == null)
@@ -191,7 +175,7 @@ public class CombatManager : MonoBehaviour
             }
         }
 
-        // Se ejecuta el orden de acciones
+        //Eejcutamos el orden de acciones
         foreach (var action in turnOrder)
         {
             // Si alguno ha sido derrotado, se interrumpe el turno
@@ -201,8 +185,9 @@ public class CombatManager : MonoBehaviour
             yield return StartCoroutine(action.Invoke());
         }
 
-        // Verificamos si alguno de los monstruos ha sido derrotado y cambiamos si es necesario
-        if (enemyCurrent.IsDefeated())
+        // Verificamos si alguno de los monstruos ha sido derrotado
+
+        if (enemyCurrent.IsDefeated()) //monstruo del enemigo derrotado
         {
             Debug.Log(enemyCurrent.nombre + " ha sido derrotado.");
             yield return StartCoroutine(dialogManager.ShowDialog(enemyCurrent.nombre + " ha sido derrotado."));
@@ -240,11 +225,10 @@ public class CombatManager : MonoBehaviour
                 // No hay más monstruos enemigos => combate ganado para el jugador
                 Debug.Log("Todos los monstruos del enemigo han sido derrotados.");
                 yield return StartCoroutine(dialogManager.ShowDialog("¡Has ganado el combate!"));
-                // Aquí podrías hacer lógica de fin de combate
             }
         }
 
-        if (playerCurrent.IsDefeated())
+        if (playerCurrent.IsDefeated()) //monstruo del jugador derrotado
         {
             Debug.Log(playerCurrent.nombre + " ha sido derrotado.");
             yield return StartCoroutine(dialogManager.ShowDialog(playerCurrent.nombre + " ha sido derrotado."));
@@ -263,8 +247,6 @@ public class CombatManager : MonoBehaviour
                 playerCurrent = nextPlayer;
                 Debug.Log("El jugador envía a " + playerCurrent.nombre);
                 yield return StartCoroutine(dialogManager.ShowDialog("El jugador envía a " + playerCurrent.nombre));
-
-
 
                 // Instanciar el nuevo
                 if (monsterSummon != null)
@@ -287,7 +269,6 @@ public class CombatManager : MonoBehaviour
                 // No hay más monstruos para el jugador => derrota
                 Debug.Log("Todos los monstruos del jugador han sido derrotados. El enemigo gana.");
                 yield return StartCoroutine(dialogManager.ShowDialog("¡Has perdido el combate!"));
-                // Lógica de fin de combate
             }
         }
 
@@ -377,7 +358,7 @@ public class CombatManager : MonoBehaviour
         StartCoroutine(dialogManager.ShowDialog("El jugador ha cambiado a: " + playerCurrent.nombre));
         uiBattleManager.playerMon.text = playerCurrent.nombre;
 
-        // Actualiza el slider de vida (suponiendo que enemyCurrent sigue igual)
+        // Actualiza el slider de vida
         if (uiBattleManager != null)
         {
             uiBattleManager.UpdateHealthSliders(
@@ -385,7 +366,7 @@ public class CombatManager : MonoBehaviour
                 enemyCurrent.currentHealth, enemyCurrent.puntosSalud);
         }
 
-        // Actualiza los botones de ataque para que muestren los movimientos del nuevo monstruo
+        // Actualiza los botones de ataque para mostrar los movimientos del nuevo monstruo
         if (uiBattleManager != null && jsonLoader != null)
         {
             uiBattleManager.SetupAttackButtons(playerCurrent.ataques, jsonLoader.attackList);

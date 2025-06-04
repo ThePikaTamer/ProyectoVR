@@ -8,13 +8,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class RespawnObjects : MonoBehaviour
 {
     [Header("Configuración de respawn")]
-    [Tooltip("Transform vacío que marca la posición y rotación de respawn")]
     public Transform referencePoint;
 
-    [Tooltip("Tiempo en segundos antes de teletransportar si se pierde")]
     public float respawnTime = 15f;
 
-    [Tooltip("Distancia mínima desde referencePoint para considerar perdido")]
     public float distanceThreshold = 0.5f;
 
     XRGrabInteractable grabInteractable;
@@ -42,13 +39,12 @@ public class RespawnObjects : MonoBehaviour
     void OnGrab(SelectEnterEventArgs args)
     {
         isGrabbed = true;
-        timer = 0f; // reiniciamos por si estaba contando
+        timer = 0f;
     }
 
     void OnRelease(SelectExitEventArgs args)
     {
         isGrabbed = false;
-        // el timer seguirá contando en Update si está fuera del umbral
     }
 
     void Update()
@@ -62,7 +58,6 @@ public class RespawnObjects : MonoBehaviour
         }
         else
         {
-            // Si lo cogen o lo devuelven cerca, reseteamos el contador
             timer = 0f;
         }
     }
