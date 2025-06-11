@@ -17202,7 +17202,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 836820858}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -27023,7 +27023,7 @@ MonoBehaviour:
   LevelWyrmCompleted: 0
   Battle1Completed: 0
   Battle2Completed: 0
-  playerBox: 
+  playerBox: 00000000010000000300000004000000
   selectedForBattle: 
   monsterSprites:
   - {fileID: 21300000, guid: b13195adf56a9804abd1caeae7dfb2e6, type: 3}
@@ -33483,7 +33483,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 30b04b1a4219a8d48bb70271515d01ce, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -35106,7 +35106,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 30b04b1a4219a8d48bb70271515d01ce, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
