@@ -2277,7 +2277,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 795182084}
+      - m_Target: {fileID: 683874681}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -2287,7 +2287,7 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &324122136
 MonoBehaviour:
@@ -23023,7 +23023,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 795182084}
+      - m_Target: {fileID: 133956483}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -23033,7 +23033,7 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1677313778
 MonoBehaviour:
@@ -25667,6 +25667,65 @@ Transform:
   - {fileID: 1951563484}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2094035324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094035326}
+  - component: {fileID: 2094035325}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2094035325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094035324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7153f13f3ac81b4495ef90aa2db7b61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LevelSlimeCompleted: 0
+  LevelFuegoFatuoCompleted: 0
+  LevelMurcielagoCompleted: 0
+  LevelKamaitachiCompleted: 0
+  LevelWyrmCompleted: 0
+  Battle1Completed: 0
+  Battle2Completed: 0
+  playerBox: 00000000010000000300000004000000
+  selectedForBattle: 000000000100000003000000
+  monsterSprites:
+  - {fileID: 21300000, guid: b13195adf56a9804abd1caeae7dfb2e6, type: 3}
+  - {fileID: 21300000, guid: 207a457e1ea86434bbcf9c7b81f55dd6, type: 3}
+  - {fileID: 21300000, guid: 6674543ff0f06bf4baace2cdba10bc35, type: 3}
+  - {fileID: 21300000, guid: b7b65e15bdd6c8145a1914186faf945b, type: 3}
+  - {fileID: 21300000, guid: 8a10adac10fddfa4e9089ad32257a38d, type: 3}
+--- !u!4 &2094035326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094035324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2103099774
 GameObject:
   m_ObjectHideFlags: 0
@@ -25836,3 +25895,4 @@ SceneRoots:
   - {fileID: 2063551937}
   - {fileID: 535513581}
   - {fileID: 1864538648}
+  - {fileID: 2094035326}

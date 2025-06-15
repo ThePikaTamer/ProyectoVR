@@ -27023,7 +27023,7 @@ MonoBehaviour:
   LevelWyrmCompleted: 0
   Battle1Completed: 0
   Battle2Completed: 0
-  playerBox: 00000000010000000300000004000000
+  playerBox: 
   selectedForBattle: 
   monsterSprites:
   - {fileID: 21300000, guid: b13195adf56a9804abd1caeae7dfb2e6, type: 3}

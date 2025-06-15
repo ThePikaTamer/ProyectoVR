@@ -8,7 +8,7 @@ public class SlimeRecruit : MonoBehaviour
     private float maxLife;
 
     private bool isAddingWater = false;
-    //private bool hasTriggeredCapture = false;
+    private bool hasTriggeredCapture = false;
     private BucketFillSystem currentBucket;
 
     public GameObject catchActive;
@@ -42,14 +42,15 @@ public class SlimeRecruit : MonoBehaviour
             slimeAnimator.SetBool("IsGood", true);
             // Restaura la velocidad para reproducir la animación Idle normalmente
             slimeAnimator.speed = 1;
-        }
 
-        if (currentLife >= maxLife)
-        {
-            catchActive.SetActive(true);
-            GameManager.Instance.LevelSlimeCompleted = true;
-            GameManager.Instance.AddMonsterToBox(0);
-            Invoke(nameof(returnToMain), 5f);
+            if (!hasTriggeredCapture)
+            {
+                hasTriggeredCapture = true;
+                catchActive.SetActive(true);
+                GameManager.Instance.LevelSlimeCompleted = true;
+                GameManager.Instance.AddMonsterToBox(0);
+                Invoke(nameof(returnToMain), 5f);
+            }
         }
     }
 
