@@ -8371,6 +8371,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 913fc7458baedfd46bf469a0e434a914, type: 3}
   - {fileID: 21300000, guid: b7b65e15bdd6c8145a1914186faf945b, type: 3}
   - {fileID: 21300000, guid: 952529cd669c6ce4bac14eba800df4b7, type: 3}
+  winSource: {fileID: 8300000, guid: 045307b050a93fc4a9897ae1ab5f9238, type: 3}
 --- !u!4 &769467402
 Transform:
   m_ObjectHideFlags: 0
