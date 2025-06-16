@@ -11,12 +11,20 @@ public class BatController : MonoBehaviour
     //public Transform targetZone;
     public Animator anim;
 
-    private NavMeshAgent agent; 
+    private NavMeshAgent agent;
+
+    public AudioClip batSource;
+    private AudioSource audioSource;
+    private bool hasPlayedMoveSound;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         agent.speed = speed;
+
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        hasPlayedMoveSound = false;
     }
 
     void Update()
@@ -27,6 +35,7 @@ public class BatController : MonoBehaviour
         if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             anim.SetBool("IsRunning", false);
+            hasPlayedMoveSound = false;
         }
     }
 
@@ -40,6 +49,12 @@ public class BatController : MonoBehaviour
         // Verificar si el personaje está dentro del ángulo y rango de la luz
         if (distance < flashlight.range && angle < flashlight.spotAngle / 2)
         {
+            if (!hasPlayedMoveSound && batSource != null)
+            {
+                audioSource.PlayOneShot(batSource);
+                hasPlayedMoveSound = true;
+            }
+
             // Calcular dirección de huida y establecer el destino
             Vector3 fleeDirection = (transform.position - player.position).normalized;
             Vector3 fleePosition = transform.position + fleeDirection * 5f;
