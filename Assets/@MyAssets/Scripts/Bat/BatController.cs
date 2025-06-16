@@ -69,6 +69,7 @@ public class BatController : MonoBehaviour
         if (other.tag == "Goal")
         {
             print("Meta");
+            GameManager.Instance.playVictorySound();
             GameManager.Instance.LevelMurcielagoCompleted = true;
             GameManager.Instance.AddMonsterToBox(3);
             Invoke(nameof(returnToMain), 5f);

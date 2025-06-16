@@ -32,6 +32,7 @@ public class fuegoFatuoCatchSystem : MonoBehaviour
             agent.enabled = false;
             move.enabled = false;
 
+            GameManager.Instance.playVictorySound();
             GameManager.Instance.LevelFuegoFatuoCompleted = true;
             GameManager.Instance.AddMonsterToBox(1);
             Invoke(nameof(returnToMain), 5f);

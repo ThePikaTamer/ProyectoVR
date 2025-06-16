@@ -47,6 +47,7 @@ public class SlimeRecruit : MonoBehaviour
             {
                 hasTriggeredCapture = true;
                 catchActive.SetActive(true);
+                GameManager.Instance.playVictorySound();
                 GameManager.Instance.LevelSlimeCompleted = true;
                 GameManager.Instance.AddMonsterToBox(0);
                 Invoke(nameof(returnToMain), 5f);

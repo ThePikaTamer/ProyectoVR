@@ -26,6 +26,10 @@ public class GameManager : MonoBehaviour
     [Header("Sprites de monstruos (igual orden que monsterList.monstruos)")]
     public List<Sprite> monsterSprites;
 
+    //sonido victoria
+    public AudioClip winSource;
+    private AudioSource audioSource;
+
     private void Awake()
     {
         if (Instance == null)
@@ -37,6 +41,8 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Llamar tras superar el minijuego correspondiente
@@ -73,5 +79,10 @@ public class GameManager : MonoBehaviour
     public void LoadWyrmGame()
     {
         SceneManager.LoadScene(4);
+    }
+
+    public void playVictorySound()
+    {
+        audioSource.PlayOneShot(winSource);
     }
 }
