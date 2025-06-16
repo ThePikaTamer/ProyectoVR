@@ -20,6 +20,10 @@ public class WhackAMoleController : MonoBehaviour
 
     private Coroutine moveCoroutine;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    //public AudioClip growlSource;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -61,13 +65,18 @@ public class WhackAMoleController : MonoBehaviour
 
         wyrmCollision.GetComponent<BoxCollider>().enabled = false;
 
+        if (audioSource != null)
+            audioSource.Play();
         // Animación de subida
         yield return StartCoroutine(MoveVertically(wyrm, originalPos, targetPos, animationDuration));
+        
 
         wyrmCollision.GetComponent<BoxCollider>().enabled = true;
 
         // Mantener visible por un tiempo
         yield return new WaitForSeconds(stayVisibleTime);
+        if (audioSource != null)
+            audioSource.Stop();
 
         wyrmCollision.GetComponent<BoxCollider>().enabled = false;
 
@@ -131,7 +140,7 @@ public class WhackAMoleController : MonoBehaviour
     {
         Debug.Log("¡Has ganado!");
         StopAllCoroutines(); // Detener todos los coroutines para que el wyrm no se mueva más
-        wyrm.SetActive(false);
+        //wyrm.SetActive(false);
 
         GameManager.Instance.LevelWyrmCompleted = true;
         GameManager.Instance.AddMonsterToBox(4);
