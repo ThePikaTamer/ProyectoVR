@@ -15,6 +15,9 @@ public class BucketFillSystem : MonoBehaviour
 
     private bool isInvoking = false; // Para controlar cuándo está invocando removeWater
 
+    private AudioSource audioSource;
+    public AudioClip waterSource;
+
 
     void Start()
     {
@@ -24,6 +27,13 @@ public class BucketFillSystem : MonoBehaviour
 
         waterParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         waterParticles.Clear();
+
+
+        // AudioSource
+        audioSource = GetComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.loop = true;
+        audioSource.clip = waterSource;
     }
 
     void Update()
@@ -36,6 +46,9 @@ public class BucketFillSystem : MonoBehaviour
             {
                 waterParticles.Clear();
                 waterParticles.Play();
+
+                if (audioSource != null && !audioSource.isPlaying) //reproduce el sonido si no se está reproduciendo de antes
+                    audioSource.Play();
             }
 
             if (!isInvoking)
@@ -53,6 +66,9 @@ public class BucketFillSystem : MonoBehaviour
             if (waterParticles.isEmitting)
             {
                 waterParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+                if (audioSource != null && audioSource.isPlaying)
+                    audioSource.Stop();
             }
 
             if (isInvoking)
