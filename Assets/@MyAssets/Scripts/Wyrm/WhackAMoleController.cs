@@ -140,7 +140,7 @@ public class WhackAMoleController : MonoBehaviour
     {
         Debug.Log("¡Has ganado!");
         StopAllCoroutines(); // Detener todos los coroutines para que el wyrm no se mueva más
-                             //wyrm.SetActive(false);
+        wyrm.SetActive(false);
 
         GameManager.Instance.playVictorySound();
         GameManager.Instance.LevelWyrmCompleted = true;
