@@ -26,19 +26,20 @@ public class LevelManager : MonoBehaviour
         btnBattle2.interactable = GameManager.Instance.LevelWyrmCompleted;
     }
 
-    public void LoadSlimeGame()
-    {
-        SceneManager.LoadScene(1);
-    }
 
-    public void LoadWoWGame()
+    public void LoadSlimeGame()
     {
         SceneManager.LoadScene(2);
     }
 
-    public void LoadImpGame()
+    public void LoadWoWGame()
     {
         SceneManager.LoadScene(3);
+    }
+
+    public void LoadImpGame()
+    {
+        SceneManager.LoadScene(4);
     }
 
     public void LoadKamaitachiGame()
@@ -48,7 +49,7 @@ public class LevelManager : MonoBehaviour
 
     public void LoadWyrmGame()
     {
-        SceneManager.LoadScene(4);
+        SceneManager.LoadScene(5);
     }
 
     /*public void LoadBattle1Game()
@@ -69,15 +70,17 @@ public class LevelManager : MonoBehaviour
         switch (battleLevelCurrent)
         {
             case 1:
-                SceneManager.LoadScene(5);
+                SceneManager.LoadScene(6);
                 break;
 
             case 2:
-                SceneManager.LoadScene(6);
+                SceneManager.LoadScene(7);
                 break;
 
             default:
                 break;
         }
     }
+
+
 }
