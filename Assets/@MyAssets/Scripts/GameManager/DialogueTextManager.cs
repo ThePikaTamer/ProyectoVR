@@ -61,6 +61,8 @@ public class DialogueTextManager : MonoBehaviour
             yield return new WaitForSeconds(typeDelay);
         }
         nextButton.interactable = true;
+
+        typingCoroutine = null;
     }
 
     void OnNextClicked()

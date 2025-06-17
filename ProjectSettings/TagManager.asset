@@ -9,6 +9,7 @@ TagManager:
   - Bucket
   - EyeTarget
   - Goal
+  - PlayerSpawner
   layers:
   - Default
   - TransparentFX
